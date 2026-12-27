@@ -78,15 +78,27 @@ jobs:
       - name: Check for errors and overfull boxes
         working-directory: ieee
         run: |
-          ! grep -E "Overfull|^!" main.log
+          if grep -E "Overfull|^!|There were undefined references|Citation .* undefined|Reference .* undefined" main.log; then
+            echo "LaTeX QA failed: errors, overfull boxes, or unresolved references."
+            exit 1
+          fi
           grep -q "Output written on main.pdf" main.log
+          test -s main.pdf
 
       - name: Verify fonts (no Type 3)
         working-directory: ieee
         run: |
           sudo apt-get install -y --no-install-recommends poppler-utils
-          ! pdffonts main.pdf | grep "Type 3"
-          pdffonts main.pdf | head -20
+          pdffonts main.pdf > fonts.txt
+          cat fonts.txt
+          if grep -F "Type 3" fonts.txt; then
+            echo "LaTeX QA failed: Type 3 font detected."
+            exit 1
+          fi
+          if ! awk 'NR > 2 && $(NF-4) != "yes" { print "Unembedded font:", $0; bad=1 } END { exit (NR <= 2 || bad) }' fonts.txt; then
+            echo "LaTeX QA failed: missing or unembedded fonts."
+            exit 1
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
