@@ -2,13 +2,16 @@
 
 **Source manuscript:** `PAPER.md` (8,006 words; 662-word abstract; 9 references)
 **Package:** `ieee/main.tex`, `ieee/references.bib`, `ieee/figures/`, `ieee/main.pdf`
+**Title (rev. 3):** *Disentangling Gradient Clipping and Gaussian Noise in DP-SGD: An Empirical Study of Membership Inference Risk*
 **Target:** Generic IEEE journal formatting, published as a **GitHub preprint** (not submitted for peer review; not an IEEE-published paper)
 **Review type:** Single-blind assumptions irrelevant for a preprint; author identity visible
 **Class:** `\documentclass[journal,letterpaper]{IEEEtran}` — two column, 10 pt Times, default margins (untouched)
-**Compiled:** 13 pages, US Letter, zero errors, zero overfull boxes, all fonts embedded (Type 1 / CID TrueType, no Type 3)
+**Compiled:** 14 pages, US Letter, zero errors, zero overfull boxes, all fonts embedded (Type 1 / CID TrueType, no Type 3)
 **Environment:** Windows, Python 3.13.2, torch 2.6.0+cu124, opacus 1.6.0 (pinned in `requirements.txt`); `pdflatex → bibtex → pdflatex → pdflatex`
 
-This revision responds to an external review of the original conversion. Every reviewer finding was verified against the archived code and results before any change, and all corrections are recorded below.
+This revision responds to an external review of the original conversion, followed by two further review rounds. Every reviewer finding was verified against the archived code and results before any change, and all corrections are recorded below.
+
+**Round 3 changes (latest):** retitled the paper; synchronized `PAPER.md`, `README.md`, and `CITATION.cff` with the manuscript (PRV accountant, rebuilt MNIST table, regime-dependent conclusions, software citation replacing the nonexistent arXiv-preprint entry); replaced causal-mediation claims with association language; corrected the C=10, ?=0.3 accuracy wording (46.72% ? 41.46%, not equal-or-higher); reported the actual mean paired ?AUC (?0.0042/?0.0014) instead of the 0.004 bound; labeled non-overlapping seed SDs a descriptive comparison; added the independently reproduced tie-corrected Mann?Whitney check (all 132 BH verdicts unchanged); added Rubio-Jornet et al. (IEEE Access 2026) and Panesar et al. (MAKE 2026) to Related Work; added the AI-use Acknowledgment and the deployment-grade disclaimer.
 
 ---
 
