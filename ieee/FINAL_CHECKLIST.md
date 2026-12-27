@@ -48,6 +48,6 @@
 
 ## Before making the package public
 
-1. ~~Author block~~ **Finalized: single author, Srinjay Panja, Independent Researcher** (email srinjaypanja200@gmail.com; code link in the \thanks{...} footnote). No [MISSING] placeholders remain.
+1. ~~Author block~~ **Finalized: single author, Srinjay Panja, Independent Researcher** (email srinjay@srinjaypanja.dev; code link in the \thanks{...} footnote). No [MISSING] placeholders remain.
 2. ~~AI-use disclosure~~ **Finalized per the author**: ChatGPT (OpenAI) and GLM (via OpenCode) are both credited in the Acknowledgment.
 3. ~~Push approval~~ **Granted**: branch pushed and PR opened. Optional next step: arXiv/TechRxiv timestamp posting.
