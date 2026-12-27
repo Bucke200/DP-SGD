@@ -73,3 +73,11 @@ print(f"uncorrected two-sided p<0.05: archived {(arch_p2 < 0.05).sum()}, "
 print(f"max p shift (tie vs archived, two-sided): "
       f"{float(np.max(tie_p2 - arch_p2)):+.3e} / "
       f"{float(np.min(tie_p2 - arch_p2)):+.3e}")
+
+ok = bool((rej_arch_2 == rej_tie_2).all() and (rej_arch_g == rej_tie_g).all())
+if ok:
+    print("PASS: all 132 BH-FDR verdicts unchanged under the tie-corrected "
+          "Mann-Whitney U test (two-sided and one-sided).")
+else:
+    print("FAIL: tie-corrected recomputation changed at least one BH verdict.")
+    raise SystemExit(1)

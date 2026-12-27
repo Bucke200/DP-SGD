@@ -39,7 +39,7 @@ The full research paper is compiled at [`PAPER.md`](PAPER.md). It details:
 - Multi-seed CIFAR-10 $\epsilon$-sweep across 9 noise multipliers ($N=30$ runs, seeds $42, 43, 44$) with $1{,}000$-resample bootstrap confidence intervals and Benjamini-Hochberg FDR correction across 90 non-duplicate tests.
 - The 15-run gradient clipping dose-response sweep ($C \in \{0.5, 1.0, 5.0, 10.0, 50.0\}$ at $\sigma=0.0$) isolating clipping dynamics from Gaussian noise, with per-sample gradient norm and binding diagnostics at epoch 1 and 50.
 - Unifying analysis demonstrating that all 15 configurations co-locate in the narrow low-gap overlap regime ($\Delta_{\text{gen}} \in [1.91\%, 3.43\%]$) within overlapping bootstrap confidence intervals, and separate at high gap where residual clipping costs the attacker ~0.016 AUC relative to the unclipped baseline.
-- The empirical orthogonal decomposition: empirical defense against threshold attacks stems from clipping-induced underfitting, not Gaussian noise injection (scoped to our experimental testbed).
+- The regime-dependent decomposition: at the tight bound $C=1.0$ (where noise was evaluated), empirical defense accompanies clipping-induced underfitting and the mean paired contribution of noise is $-0.0042$ AUC; at relaxed bounds ($C \ge 5$) noise has first-order effects through regularization or training collapse (see the Control Experiments section).
 - Formal discussion of limitations (threshold attack as a lower-bound baseline, weak low-FPR sensitivity, contingency on tight-clipping regime $C \le 1.0$) and roadmap for state-dependent shadow/LiRA attacks.
 
 ---
@@ -402,12 +402,12 @@ Two controls close the gaps identified in external review (21 runs, seeds 42--44
 
 | $C$ | $\Delta$AUC ($\sigma=0.3$) | $\Delta$AUC ($\sigma=1.1$) | Regime |
 |---|---|---|---|
-| 1.0 | $-0.0014$ (3/3 seeds) | $-0.0042$ (3/3) | Tight bound: mean paired $\Delta$AUC $-0.0042$/$-0.0014$ ($\sigma=1.1/0.3$) |
+| 1.0 | $-0.0014$ (3/3 seeds) | $-0.0042$ (3/3) | Tight bound (only bound with noise tested): mean paired $\Delta$AUC $-0.0042$/$-0.0014$ ($\sigma=1.1/0.3$) |
 | 5.0 | $-0.0362$ (acc $46.67\%$ vs $45.34\%$) | $-0.1084$ (acc $19.72\%$) | Small noise regularizes; large noise degrades |
 | 10.0 | $-0.2066$ (acc $41.46\%$) | $-0.2781$ (acc $9.96\%$) | First-order noise effects |
 | 50.0 | $-0.3411$ (acc $10.02\%$) | $-0.3392$ (acc $10.03\%$) | Training collapse ($\sigma=1.1$ diverges, train loss $\sim 10^5$) |
 
-**Interpretation:** the decomposition is regime-dependent. At the tight bound $C=1.0$, clipping-induced underfitting dominates and noise contributes at most 0.004 paired AUC. At relaxed bounds noise has first-order empirical effects — but through the optimization channel it shares with clipping (regularization at $\sigma=0.3$, training collapse at $\sigma=1.1$ or $C=50$), consistent with attack AUC tracking the generalization gap across all 66 configurations rather than $\epsilon$. Empirical defense and formal $(\epsilon, \delta)$ guarantees are separate properties; neither mechanism substitutes for the other.
+**Interpretation:** the decomposition is regime-dependent. At the tight bound $C=1.0$ (the only bound where noise was evaluated alongside clipping), clipping-induced underfitting dominates and the mean paired contribution of noise is $-0.0042$ AUC at $\sigma=1.1$ ($-0.0014$ at $\sigma=0.3$). At relaxed bounds noise has first-order empirical effects — accompanied by optimization-level changes it shares with clipping (regularization at $\sigma=0.3$, training collapse at $\sigma=1.1$ or $C=50$) — consistent with attack AUC tracking the generalization gap across all 22 configurations (66 models) rather than $\epsilon$. This association is observational; our design does not isolate the causal pathway. Empirical defense and formal $(\epsilon, \delta)$ guarantees are separate properties; neither mechanism substitutes for the other.
 
 > [!NOTE]
 > **Deployment caveat**: the seeded runs, released diagnostics, and archived score vectors support research verification only ? they are **not a deployment-grade DP guarantee**. Production use requires Opacus's `secure_mode=True` (secure RNG), end-to-end determinism audits, and a formal privacy review.
@@ -427,7 +427,7 @@ While our empirical findings across 45 verified checkpoints are conclusive for t
 ### 2. Stronger State-Dependent Attacks (LiRA & Shadow Models)
 - **The Core Scientific Hypothesis**: Advanced membership inference attacks—most notably the **Likelihood Ratio Attack (LiRA; Carlini et al., 2022)** and **shadow model ensembles (Shokri et al., 2017)**—train parametric Gaussian models on query outputs across multiple out-of-bag shadow networks. These attacks probe higher-order, per-sample statistical representations rather than aggregate loss margins.
 - **The Open Question**: Does pure gradient clipping ($\sigma=0.0$) leave subtle, sample-specific parameter representations that a parametric attack like LiRA could extract, which calibrated Gaussian noise ($\sigma > 0$) successfully destroys?
-- **Future Direction**: We frame this not as a caveat that weakens our findings, but as an exciting open frontier. Our clean baseline establishes that threshold attacks across the signal family are completely blind to Gaussian noise injection once clipping is enforced. Benchmarking LiRA across our multi-seed clipping vs. noise matrix will isolate the exact point at which additive noise transitions from theoretically certified to empirically indispensable.
+- **Future Direction**: We frame this not as a caveat that weakens our findings, but as an exciting open frontier. Our clean baseline shows that, at the evaluated bound $C=1.0$, threshold attacks across the signal family detect no systematic benefit from Gaussian noise once clipping is enforced. Benchmarking LiRA across our multi-seed clipping vs. noise matrix will show whether additive noise contributes protection that threshold attacks cannot measure.
 
 ### 3. Contingency on Tight-Clipping Underfitting Regime
 - **Underfitting Prerequisite**: Our defense finding is strictly contingent on operating in the tight-clipping regime ($C \le 1.0$) where clipping prevents fitting and collapses the generalization gap.

@@ -46,6 +46,16 @@
 - [x] **Deployment-grade disclaimer** added in §III-C and README.
 - [x] **14 references, 14 pages, clean compile, 28/28 tests pass.**
 
+## Round 4 (final pre-merge)
+
+- [x] **Merged `main`** into the branch (README citation fix; conflict resolved in favor of the revised software + preprint BibTeX, which supersedes it).
+- [x] **Causal-mediation phrasing removed**: "driven entirely by" ? "coincides with"; "gap-mediation interpretation" ? "gap?AUC association"; all "operate(s) through optimization" claims ? "accompanied by optimization-level changes", with the explicit statement that the design establishes association, not the causal pathway.
+- [x] **"Provably disrupts" and "completely blind" removed** (?VII-B and README/PAPER counterparts).
+- [x] **22 experimental configurations distinguished from 66 trained models**; noise scoped to C = 1.0 (the only bound where noise was evaluated alongside clipping).
+- [x] **Rubio-Jornet et al. clipping-only observation acknowledged** in Related Work (verified from their published abstract: "gradient clipping alone, with no noise added, already accounts for this entire empirical gain").
+- [x] **CI added** (`.github/workflows/ci.yml`): 28-test pipeline suite, tie-corrected FDR verification (exits nonzero on any verdict change), and LaTeX build + font check; all three jobs pass locally.
+- [x] Clean compile (14 pages), 28/28 tests, tie-corrected verification PASS.
+
 ## Before making the package public
 
 1. ~~Author block~~ **Finalized: single author, Srinjay Panja, Independent Researcher** (email srinjay@srinjaypanja.dev; code link in the \thanks{...} footnote). No [MISSING] placeholders remain.
