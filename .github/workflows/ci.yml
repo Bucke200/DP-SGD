@@ -1,0 +1,110 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Pipeline tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies (CPU torch)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+
+      - name: Run test suite
+        run: python -m pytest tests/test_pipeline.py -q --tb=short
+
+  statistical-verification:
+    name: Statistical verification (tie-corrected FDR)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies (CPU torch)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+
+      - name: Verify tie-corrected BH-FDR verdicts over the 132-test family
+        run: python ieee/verify_tie_correction.py
+
+  latex-build:
+    name: IEEE preprint LaTeX build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-publishers texlive-fonts-recommended texlive-bibtex-extra
+
+      - name: Compile the manuscript (pdflatex + bibtex)
+        working-directory: ieee
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error main.tex
+          bibtex main
+          pdflatex -interaction=nonstopmode -halt-on-error main.tex
+          pdflatex -interaction=nonstopmode -halt-on-error main.tex
+
+      - name: Check for errors and overfull boxes
+        working-directory: ieee
+        run: |
+          if grep -E "Overfull|^!|There were undefined references|Citation .* undefined|Reference .* undefined" main.log; then
+            echo "LaTeX QA failed: errors, overfull boxes, or unresolved references."
+            exit 1
+          fi
+          grep -q "Output written on main.pdf" main.log
+          test -s main.pdf
+
+      - name: Verify fonts (no Type 3)
+        working-directory: ieee
+        run: |
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          pdffonts main.pdf > fonts.txt
+          cat fonts.txt
+          if grep -F "Type 3" fonts.txt; then
+            echo "LaTeX QA failed: Type 3 font detected."
+            exit 1
+          fi
+          if ! awk 'NR > 2 && $(NF-4) != "yes" { print "Unembedded font:", $0; bad=1 } END { exit (NR <= 2 || bad) }' fonts.txt; then
+            echo "LaTeX QA failed: missing or unembedded fonts."
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preprint-pdf
+          path: ieee/main.pdf
+          retention-days: 30

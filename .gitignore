@@ -14,6 +14,16 @@ build/
 # Data (large binary files)
 data/
 
+# LaTeX build artifacts and previews (ieee/ preprint package)
+*.aux
+*.bbl
+*.blg
+*.out
+*.synctex.gz
+*.synctex(busy)
+ieee/preview/
+ieee/main.log
+
 # OS
 .DS_Store
 

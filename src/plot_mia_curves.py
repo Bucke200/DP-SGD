@@ -103,7 +103,7 @@ def load(args):
         rows = data
 
     for row in rows:
-        stem = Path(row.get("checkpoint_path") or row["checkpoint"]).stem
+        stem = Path((row.get("checkpoint_path") or row["checkpoint"]).replace("\\", "/")).stem
         npz_path = Path(args.scores_dir) / f"{stem}.npz"
         row["_scores"] = np.load(npz_path) if npz_path.exists() else None
     # baseline (epsilon=None) first, then increasing privacy budget

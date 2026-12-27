@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or findings in your research, please cite it as below."
-title: "Empirical Deconstruction of DP-SGD: Clipping-Induced Underfitting as the Primary Driver of Threshold MIA Defense"
+title: "Disentangling Gradient Clipping and Gaussian Noise in DP-SGD: An Empirical Study of Membership Inference Risk"
 authors:
   - family-names: "Panja"
     given-names: "Srinjay"
@@ -14,6 +14,6 @@ preferred-citation:
   authors:
     - family-names: "Panja"
       given-names: "Srinjay"
-  title: "Empirical Deconstruction of DP-SGD: Clipping-Induced Underfitting as the Primary Driver of Threshold MIA Defense"
+  title: "Disentangling Gradient Clipping and Gaussian Noise in DP-SGD: An Empirical Study of Membership Inference Risk"
   year: 2026
   url: "https://github.com/Bucke200/DP-SGD"

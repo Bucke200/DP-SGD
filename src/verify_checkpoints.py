@@ -21,7 +21,7 @@ import config
 from src.data_split import get_data_loaders
 from src.model import get_model
 from src.evaluate import evaluate
-from src.utils import get_device
+from src.utils import get_device, portable_checkpoint_path
 
 
 def verify_single_checkpoint(ckpt_path, test_loader, device):
@@ -113,7 +113,7 @@ def main():
     failed = 0
 
     for entry in results:
-        ckpt_path = entry.get("checkpoint_path") or entry.get("checkpoint")
+        ckpt_path = portable_checkpoint_path(entry.get("checkpoint_path") or entry["checkpoint"])
 
         if not os.path.exists(ckpt_path):
             candidate = os.path.join(config.CHECKPOINT_DIR, os.path.basename(ckpt_path))

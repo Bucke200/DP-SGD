@@ -1,9 +1,10 @@
-# Empirical Deconstruction of DP-SGD: Clipping-Induced Underfitting as the Primary Driver of Threshold MIA Defense
+# Disentangling Gradient Clipping and Gaussian Noise in DP-SGD: An Empirical Study of Membership Inference Risk
 
 Undergraduate research project evaluating the empirical relationship between **Differential Privacy (DP-SGD)**, **model utility**, and **vulnerability to Membership Inference Attacks (MIA)** across MNIST and CIFAR-10 using PyTorch and Opacus.
 
 > [!NOTE]
-> **Research Manuscript**: The complete paper is available in [`PAPER.md`](PAPER.md): *Empirical Deconstruction of DP-SGD: Clipping-Induced Underfitting as the Primary Driver of Threshold MIA Defense*.
+> **Research Manuscript**: The complete paper is available in [`PAPER.md`](PAPER.md): *Disentangling Gradient Clipping and Gaussian Noise in DP-SGD: An Empirical Study of Membership Inference Risk* (synchronized with the IEEE preprint).
+> **IEEE Preprint Package**: [`ieee/`](ieee/) contains the revised, submission-formatted IEEE journal manuscript ([`ieee/main.pdf`](ieee/main.pdf)) with verified references, control-experiment results, and figures regenerated from the archived results. It is a **preprint — not peer reviewed and not published by IEEE**.
 
 MNIST serves as a control case (the model generalizes too well for MIA to find signal). CIFAR-10 is the primary evaluation dataset, where a subsampled training set and extended training produce a natural memorization gap that enables meaningful MIA results.
 
@@ -38,7 +39,7 @@ The full research paper is compiled at [`PAPER.md`](PAPER.md). It details:
 - Multi-seed CIFAR-10 $\epsilon$-sweep across 9 noise multipliers ($N=30$ runs, seeds $42, 43, 44$) with $1{,}000$-resample bootstrap confidence intervals and Benjamini-Hochberg FDR correction across 90 non-duplicate tests.
 - The 15-run gradient clipping dose-response sweep ($C \in \{0.5, 1.0, 5.0, 10.0, 50.0\}$ at $\sigma=0.0$) isolating clipping dynamics from Gaussian noise, with per-sample gradient norm and binding diagnostics at epoch 1 and 50.
 - Unifying analysis demonstrating that all 15 configurations co-locate in the narrow low-gap overlap regime ($\Delta_{\text{gen}} \in [1.91\%, 3.43\%]$) within overlapping bootstrap confidence intervals, and separate at high gap where residual clipping costs the attacker ~0.016 AUC relative to the unclipped baseline.
-- The empirical orthogonal decomposition: empirical defense against threshold attacks stems from clipping-induced underfitting, not Gaussian noise injection (scoped to our experimental testbed).
+- The regime-dependent decomposition: at the tight bound $C=1.0$ (where noise was evaluated), empirical defense accompanies clipping-induced underfitting and the mean paired contribution of noise is $-0.0042$ AUC; at relaxed bounds ($C \ge 5$) noise has first-order effects through regularization or training collapse (see the Control Experiments section).
 - Formal discussion of limitations (threshold attack as a lower-bound baseline, weak low-FPR sensitivity, contingency on tight-clipping regime $C \le 1.0$) and roadmap for state-dependent shadow/LiRA attacks.
 
 ---
@@ -62,7 +63,10 @@ dp-sgd/
 │   ├── train_dp.py                     # DP-SGD training with Opacus PrivacyEngine
 │   ├── sweep_epsilon.py                # Multi-noise-multiplier sweep with checkpointing
 │   ├── sweep_clipping.py               # Multi-seed gradient clipping sweep (sigma=0.0) with binding diagnostics
-│   ├── evaluate_multisignal.py         # Multi-signal MIA evaluator (loss, confidence, mentr) with BH-FDR correction
+│   ├── evaluate_multisignal.py         # Multi-signal MIA evaluator (loss, confidence, mentr) with 90-test BH-FDR family
+│   ├── sweep_controls.py               # Controls: matched Poisson-sampling unclipped baseline + DP noise at relaxed C
+│   ├── evaluate_controls.py            # Control MIA evaluation: paired per-seed deltas + expanded 132-test FDR family
+│   ├── recompute_fdr_family.py         # Re-derives the 90-test BH-FDR family on archived results (no re-scoring)
 │   ├── verify_checkpoints.py           # Checkpoint loading verification
 │   ├── threshold_attack.py             # Pluggable multi-signal MIA scoring & ROC/AUC computation
 │   ├── plot_curves.py                  # Privacy-utility curve plotting
@@ -128,6 +132,10 @@ python -m src.plot_curves                       # Privacy-utility curve (with mu
 python -m src.plot_mia_curves                   # Single-signal MIA AUC (bootstrap CI band), ROC curves
 python -m src.plot_clipping                     # Dual-axis utility vs. attack AUC plot for clipping sweep
 python -m src.plot_multisignal                  # Multi-signal AUC vs epsilon, clipping norm, & ROC curves
+
+# 6. Reviewer-requested control experiments (original 45 checkpoints are never touched)
+python -m src.sweep_controls                    # 21 runs: matched Poisson unclipped baseline + nm in {0.3,1.1} x C in {5,10,50}
+python -m src.evaluate_controls                 # Multi-signal MIA + paired per-seed deltas + expanded 132-test FDR family
 ```
 
 ---
@@ -227,7 +235,7 @@ All results below report multi-seed aggregations across 3 random seeds ($42, 43,
 > [!NOTE]
 > **Rank Equivalence & Multiple Testing Protocol**:
 > - **Confidence Rank-Equivalence**: Because confidence $p_\theta(y \mid x) = \exp(-\ell(\theta; x, y))$ is a strictly monotonic transformation of cross-entropy loss, confidence produces mathematically identical pairwise rankings and ROC curves to loss under any global threshold. We report confidence explicitly across all tables as an empirical consistency check.
-> - **Benjamini-Hochberg Family ($M=90$)**: Eliminating the 45 mathematically duplicate confidence tests yields a family of 90 non-duplicate tests (loss and mentr). At $q=0.05$, 75/90 tests are significant two-sided ($77/90$ uncorrected $p<0.05$) and 79/90 are significant one-sided ($81/90$ uncorrected $p<0.05$), yielding **0 verdict changes** compared to the 135-test evaluation.
+> - **Benjamini-Hochberg Family ($M=90$)**: Eliminating the 45 mathematically duplicate confidence tests yields a family of 90 non-duplicate tests (loss and mentr). At $q=0.05$, 75/90 tests are significant two-sided ($77/90$ uncorrected $p<0.05$) and 79/90 are significant one-sided ($81/90$ uncorrected $p<0.05$), yielding **0 verdict changes** compared to the 135-test evaluation. The evaluator (`src/evaluate_multisignal.py`) applies BH over this 90-test family natively (confidence tests inherit the loss verdict), and `src/recompute_fdr_family.py` re-derives the correction on the archived `multisignal_attack.json` without re-scoring any model.
 > - **Collinearity**: Computing the Spearman rank correlation between loss and mentr score vectors yields a mean $\bar{\rho} = 0.9787$ ($>0.993$ for all trained models), demonstrating that even 90 overstates independent tests (expected false discoveries $= 4.5$).
 > - **Statistical vs. Practical Significance**: While AUC values of ~0.52 clear the bootstrap CI test due to statistical power from 10,000 evaluation pairs, they give an attacker almost nothing in practice—roughly 52% correct pairwise ranking versus 50% for a random coin flip. For assessing operational privacy leakage, TPR @ 1% FPR (~1%, equal to random guessing) is the decision-relevant indicator. See [`PAPER.md`](PAPER.md) for full discussion.
 > - **Hardware Non-Determinism & Error Bar Scoping**: Per-sample gradient computation under Opacus is not bit-deterministic on GPU due to non-deterministic atomic operations, CUDA memory allocator state, and cuDNN heuristic kernel selection across 50 epochs. An empirical re-run of the identical nominal configuration and seed ($C=1.0, \sigma=0.0$, Seed 42) yielded a test accuracy variation of up to ~1.5 percentage points ($36.10\%$ vs. $37.66\%$, with maximum weight divergence of $0.0222$). Because run-to-run irreproducibility at fixed seed (~1.5 pp) exceeds the reported seed standard deviation ($\pm 0.85\%$), every $\pm$ in both tables reflects **seed variance only** across a single execution pass. A replicator executing without strict deterministic flags (`torch.use_deterministic_algorithms(True)` and `CUBLAS_WORKSPACE_CONFIG=:4096:8`) will observe variation wider than the reported standard deviations. Importantly, this affects only absolute accuracy levels; the core empirical findings—complete collapse of the generalization gap ($\le +3.43\%$) and near-random threshold Attack AUC ($0.5186 - 0.5239$)—are invariant across runs.
@@ -251,12 +259,12 @@ All results below report multi-seed aggregations across 3 random seeds ($42, 43,
 1. **Utility Plateau vs. Steep Privacy Cliff:**
    Model accuracy is remarkably resilient between $\epsilon \approx 193.5$ ($\sigma=0.3$) and $\epsilon \approx 4.09$ ($\sigma=1.1$, Opacus default), remaining virtually flat around $38.3\% - 38.8\%$ (a penalty of ~12.5 percentage points relative to unconstrained baseline $51.13\%$). *(Verification Note: all 3 seeds for $\sigma=0.30$ were fully trained and evaluated; the single-run display in early summary tables was a pure formatting artifact).* Past $\sigma = 1.5$ ($\epsilon < 2.5$), utility falls off a steep cliff, dropping to $20.24\%$ at $\epsilon = 1.05$ and collapsing to $13.75\%$ near random guess at $\epsilon = 0.59$.
 2. **DP-SGD Suppresses Memorization and MIA Vulnerability Across All Signals:**
-   The sharp collapse in both generalization gap ($+49.11\% \to +2.49\%$) and Attack AUC ($0.8578 \to 0.5216$) across all three signals between the baseline and the first DP-SGD model ($\sigma = 0.30$) is driven by per-sample gradient clipping ($C=1.0$), not noise injection. As demonstrated in the ablation below, clipping to $C=1.0$ alone suppresses the gap and Attack AUC without any noise ($\sigma=0.0$), and adding Gaussian noise provides no marginal empirical defense. Across practical DP noise regimes ($\sigma \in [0.30, 2.00]$), MIA AUC remains strictly flat between $0.5186$ and $0.5239$ ($<0.006$ variation across $>110\times \epsilon$), while the drop to $0.4980 - 0.5019$ at $\sigma=5.00$ is confounded by catastrophic model collapse to $13.75\%$ accuracy.
+   The sharp collapse in both generalization gap ($+49.11\% \to +2.49\%$) and Attack AUC ($0.8578 \to 0.5216$) across all three signals between the baseline and the first DP-SGD model ($\sigma = 0.30$) largely coincides with per-sample gradient clipping ($C=1.0$). As demonstrated in the ablation below, clipping to $C=1.0$ alone suppresses the gap and Attack AUC without any noise ($\sigma=0.0$); at this tight bound the mean paired contribution of noise is $-0.0042$ AUC at $\sigma=1.1$ ($-0.0014$ at $\sigma=0.3$). At relaxed bounds the roles invert ? see the Control Experiments section below. Across practical DP noise regimes ($\sigma \in [0.30, 2.00]$), MIA AUC remains strictly flat between $0.5186$ and $0.5239$ ($<0.006$ variation across $>110\times \epsilon$), while the drop to $0.4980 - 0.5019$ at $\sigma=5.00$ is confounded by catastrophic model collapse to $13.75\%$ accuracy.
 3. **Per-Seed Significance Dynamics and Transition to Exact Randomness:**
    - At $\sigma = 3.00$ ($\epsilon = 1.05$), the configuration yields a **Partial (1/3)** BH-FDR verdict: Seed 43 ($0.5149$) clears the BH-corrected threshold ($p = 0.0098, q = 0.0129$), while Seed 42 ($0.5023$, $p = 0.6919, q = 0.7131$) and Seed 44 ($0.5098$, $p = 0.0899, q = 0.1012$) fail to clear BH for loss and confidence.
-   - At $\sigma = 5.0$ ($\epsilon = 0.59$), all three seeds fail to clear BH ($0/3$; Seed 42: $0.5048$, Seed 43: $0.4969$, Seed 44: $0.4968$), and the 95% bootstrap confidence interval crosses $0.50$ across all three signals ($[0.4930, 0.5061]$ for loss, $[0.4963, 0.5073]$ for confidence, $[0.4921, 0.5042]$ for mentr), establishing exact empirical indistinguishability from random guessing.
+   - At $\sigma = 5.0$ ($\epsilon = 0.59$), all three seeds fail to clear BH ($0/3$; Seed 42: $0.5048$, Seed 43: $0.4969$, Seed 44: $0.4968$), and the 95% bootstrap confidence interval crosses $0.50$ across all three signals ($[0.4930, 0.5061]$ for loss, $[0.4963, 0.5073]$ for confidence, $[0.4921, 0.5042]$ for mentr), so at the resolution of this test the attack is statistically indistinguishable from random guessing (failure to reject AUC = 0.5 is not proof of exact randomness, and the result is confounded by catastrophic model collapse to 13.75% accuracy).
 4. **Optimal Tradeoff Regime:**
-   $\sigma \in [0.9, 1.1]$ ($\epsilon \in [4.09, 6.05]$) provides the optimal empirical balance: provable single-digit differential privacy ($\epsilon \le 6.0$), accuracy statistically indistinguishable from the best DP accuracy observed ($38.76\% \pm 0.98\%$ at $\sigma = 0.30$, with overlapping standard error bars), and complete empirical suppression of threshold MIA (AUC $< 0.52$).
+   $\sigma \in [0.9, 1.1]$ ($\epsilon \in [4.09, 6.05]$) provides the optimal empirical balance: provable single-digit differential privacy ($\epsilon \le 6.0$), accuracy close to the best DP accuracy observed ($38.76\% \pm 0.98\%$ at $\sigma = 0.30$, with overlapping seed-variation bars; descriptive only), and near-chance global-threshold attack AUC (AUC $< 0.52$).
 
 ### Ablation: Clip Norm as a Dose-Response Curve
 
@@ -298,11 +306,11 @@ To determine whether the $0.34$-point drop in Attack AUC is caused by Gaussian n
 1. **The Dose-Response Curve: Accuracy and Vulnerability Rise Strictly Together:**
    As $C$ increases from $0.5$ to $50.0$, test accuracy increases monotonically ($35.40\% \to 38.85\% \to 45.34\% \to 46.72\% \to 49.94\%$), and Attack AUC rises monotonically in lockstep ($0.5138 \to 0.5230 \to 0.6198 \to 0.7780 \to 0.8421$). The empirical privacy protection of clipping is physically inseparable from its underfitting utility penalty.
 
-   *Metric-Dependent Leakage Dynamics at $C = 5.0$*: Evaluating $C = 5.0$ illustrates how metric choice alters the apparent severity of privacy leakage. At $C=5.0$, test accuracy recovers over half the lost baseline utility to $45.34\% \pm 1.28\%$ (+6.49 percentage points above $C=1.0$), with a generalization gap of $+18.91\% \pm 2.95\%$. Under global AUC, $C=5.0$ appears heavily compromised ($0.6198$ vs. $0.5230$ at $C=1.0$, a surge of $+0.0968$). Under the low-FPR metric (TPR @ 1% FPR), attack success across all five clipping thresholds progresses as $0.0095 \pm 0.0008 \to 0.0093 \pm 0.0002 \to 0.0132 \pm 0.0025 \to 0.0149 \pm 0.0017 \to 0.0231 \pm 0.0010$ (rising to $0.0311 \pm 0.0019$ in the unclipped baseline). While $C=0.5$ and $C=1.0$ are statistically indistinguishable at the 1.0% random baseline, TPR @ 1% FPR rises monotonically for $C \ge 1.0$, and at $C=5.0$, it is statistically distinguishable from $C=1.0$ (non-overlapping error bars). However, while global AUC rises by nearly $0.10$ points, TPR @ 1% FPR rises by only $0.0039$. The low-FPR metric does not exonerate $C=5.0$, but demonstrates that the perceived magnitude of empirical leakage is strongly metric-dependent even though monotonic ordering for $C \ge 1.0$ is preserved.
+   *Metric-Dependent Leakage Dynamics at $C = 5.0$*: Evaluating $C = 5.0$ illustrates how metric choice alters the apparent severity of privacy leakage. At $C=5.0$, test accuracy recovers over half the lost baseline utility to $45.34\% \pm 1.28\%$ (+6.49 percentage points above $C=1.0$), with a generalization gap of $+18.91\% \pm 2.95\%$. Under global AUC, $C=5.0$ appears heavily compromised ($0.6198$ vs. $0.5230$ at $C=1.0$, a surge of $+0.0968$). Under the low-FPR metric (TPR @ 1% FPR), attack success across all five clipping thresholds progresses as $0.0095 \pm 0.0008 \to 0.0093 \pm 0.0002 \to 0.0132 \pm 0.0025 \to 0.0149 \pm 0.0017 \to 0.0231 \pm 0.0010$ (rising to $0.0311 \pm 0.0019$ in the unclipped baseline). While $C=0.5$ and $C=1.0$ both have TPR close to the 1.0% random baseline, TPR @ 1% FPR rises monotonically for $C \ge 1.0$, and at $C=5.0$ its seed-level interval is disjoint from that of $C=1.0$ (a descriptive comparison, not a significance test). However, while global AUC rises by nearly $0.10$ points, TPR @ 1% FPR rises by only $0.0039$. The low-FPR metric does not exonerate $C=5.0$, but demonstrates that the perceived magnitude of empirical leakage is strongly metric-dependent even though monotonic ordering for $C \ge 1.0$ is preserved.
 2. **Causal Role of Initialization Binding vs. Convergence Unbinding:**
    The causal driver is epoch 1 binding: at $C \le 1.0$, clipping is $100.0\% \pm 0.0\%$ binding at initialization, constraining the parameter trajectory and preventing the network from ever fitting sample-specific representations. In contrast, at $C=10.0$, clipping is already non-binding at epoch 1 ($0.3\% \pm 0.5\%$, and $0.0\% \pm 0.0\%$ at $C=50.0$), allowing unconstrained fitting from the outset. Consequently, the generalization gap explodes to $+46.11\%$ and Attack AUC surges to $0.7780$. The low clipped fraction at epoch 50 ($24.3\% \pm 0.5\%$ at $C=10.0$, $0.0\% \pm 0.0\%$ at $C=50.0$) is a downstream signature of model convergence—as the model fits the training set, training loss plummets ($0.3722$ at $C=10.0$, $0.0005$ at $C=50.0$), driving gradient norms down—not the initial cause of memorization.
 3. **Strengthened Null Result for Output Distribution Entropy:**
-   Modified prediction entropy ($\text{Mentr}$) tracks loss AUC with extreme fidelity across every clipping norm ($\Delta \text{AUC} \le 0.0006$ everywhere), and their per-sample score vectors exhibit near-unity rank correlation (Spearman $\rho \ge 0.9917$). This establishes a **critical positive finding**: once clipping-induced underfitting suppresses memorization, membership signal is genuinely absent from the entire multi-class output distribution, not merely obscured within scalar loss.
+   Modified prediction entropy ($\text{Mentr}$) tracks loss AUC with extreme fidelity across every clipping norm ($\Delta \text{AUC} \le 0.0006$ everywhere), and their per-sample score vectors exhibit near-unity rank correlation (Spearman $\rho \ge 0.9917$). This establishes a **critical positive finding**: at tight clipping, the modified-entropy threshold attack reveals little additional membership signal beyond loss; this does not rule out stronger attacks on the output distribution.
 
 ---
 
@@ -339,7 +347,7 @@ The decisive test of the clipping-versus-noise decomposition is whether the two 
 2. **High-Gap Separation and Domain Scope**:
    At high generalization gap, pure clipping at $C=50.0$ displays vertical separation from the unclipped baseline: while its gap is $+50.14\% \pm 1.02\%$, its Attack AUC is $0.8421$ $[0.8370, 0.8471]$, compared to $0.8578$ $[0.8530, 0.8623]$ for the unclipped baseline (gap $+49.11\% \pm 0.75\%$). Their 95% bootstrap confidence intervals do not overlap. Even at $C=50.0$, residual clipping of the largest 0.01% of sample gradients costs the attacker ~0.016 AUC. Furthermore, because all 9 DP-SGD points are compressed in the narrow gap band $[0.38\%, 3.43\%]$, our data test mechanism co-location strictly within this low-gap regime rather than across the full generalization spectrum.
 3. **Reframing the Role of DP-SGD Components**:
-   This alignment reframes the core finding: **neither gradient clipping per se nor Gaussian noise defends against global-threshold membership inference directly; both mechanisms govern threshold attack vulnerability exclusively through their impact on the generalization gap**. Noise scaling at $C=1.0$ changes empirical privacy minimally because clipping has already collapsed the gap to $\le 3.43\%$; relaxing $C$ revives empirical vulnerability because it allows the model to fit and memorize sample-specific data.
+   This alignment reframes the core finding: **neither gradient clipping per se nor Gaussian noise defends against global-threshold membership inference directly; both are associated with threshold attack vulnerability primarily through the generalization gap**. Noise scaling at $C=1.0$ changes empirical privacy minimally because clipping has already collapsed the gap to $\le 3.43\%$; relaxing $C$ revives empirical vulnerability because it allows the model to fit and memorize sample-specific data.
 
 ---
 
@@ -351,14 +359,14 @@ The multi-seed $\epsilon$ sweep ($N=30$ runs, seeds $42, 43, 44$) perfectly corr
 
 A direct comparative analysis of the empirical attack surface reveals an unmistakable dichotomy:
 - **Attack Invariance Under Noise Scaling Across Practical Regimes ($\sigma \in [0.30, 2.00]$):**
-  Across the seven practical DP-SGD configurations ($\sigma \in [0.30, 2.00]$), Attack AUC across all three membership signals (loss, confidence, mentr) remains strictly flat within a narrow $0.5186 - 0.5239$ band ($<0.006$ variation), contrasted against the unconstrained baseline of $0.8578 - 0.8579$. This constitutes an immediate **$0.34$-point AUC gap** between the baseline and any DP model, but **essentially zero variance across privacy budgets**: scaling Gaussian noise across this regime shifts the formal mathematical bound by over **$110\times$** ($\epsilon = 193.50 \to 1.71$) with negligible empirical attack difference. While the full sweep spans over **$300\times$** in $\epsilon$ ($\epsilon = 193.50 \to 0.59$, AUC $0.4980 - 0.5239$), the further reduction to exact statistical randomness at $\sigma=5.00$ ($0.4980 - 0.5019$) is confounded by catastrophic model collapse to $13.75\%$ test accuracy.
+  Across the seven practical DP-SGD configurations ($\sigma \in [0.30, 2.00]$), Attack AUC across all three membership signals (loss, confidence, mentr) remains strictly flat within a narrow $0.5186 - 0.5239$ band ($<0.006$ variation), contrasted against the unconstrained baseline of $0.8578 - 0.8579$. This constitutes an immediate **$0.34$-point AUC gap** between the baseline and any DP model, but essentially **no systematic variation across privacy budgets** at this bound: scaling Gaussian noise across this regime shifts the formal mathematical bound by over **$110\times$** ($\epsilon = 193.50 \to 1.71$) while the mean paired contribution of noise is $-0.0042$ AUC at $\sigma=1.1$ ($-0.0014$ at $\sigma=0.3$). While the full sweep spans over **$300\times$** in $\epsilon$ ($\epsilon = 193.50 \to 0.59$, AUC $0.4980 - 0.5239$), the further reduction to near-chance attack AUC at $\sigma=5.00$ ($0.4980 - 0.5019$) is confounded by catastrophic model collapse to $13.75\%$ test accuracy.
 - **Attack Sensitivity Under Gradient Clipping ($C \in [0.5, 50.0]$ at $\sigma=0.0$):**
-  Conversely, varying the clipping threshold $C$ in the absence of any noise injection drives a massive **$0.32$-point swing in Attack AUC** ($0.5138 \to 0.8421$ across all three signals). At $C \le 1.0$, pure clipping alone restricts Attack AUC to $0.5138 - 0.5231$, matching full DP-SGD ($0.5186 - 0.5188$ at $\sigma=1.1$). As $C$ is relaxed to $50.0$, the baseline attack surface ($0.8578 - 0.8579$) is virtually recovered ($0.8421 - 0.8422$).
+  Conversely, varying the clipping threshold $C$ in the absence of any noise injection drives a **$0.33$-point swing in Attack AUC** ($0.5138 \to 0.8421$ across all three signals). At $C \le 1.0$, pure clipping alone restricts Attack AUC to $0.5138 - 0.5231$, matching full DP-SGD ($0.5186 - 0.5188$ at $\sigma=1.1$). As $C$ is relaxed to $50.0$, the baseline attack surface ($0.8578 - 0.8579$) is virtually recovered ($0.8421 - 0.8422$).
 
 | Mechanism | Parameter | Primary Operational Role | Governs | Empirical MIA Impact (3 Signals) | Formal Privacy Impact |
 | :--- | :---: | :--- | :--- | :---: | :---: |
-| **Gradient Clipping** | $C$ | Optimization capacity throttling / underfitting induction | Utility vs. Generalization Gap vs. Empirical Vulnerability | **Decisive**: $0.32$ AUC swing across $C$ ($0.5138 \to 0.8421$) | None ($\epsilon = \infty$) |
-| **Gaussian Noise** | $\sigma$ | Stochastic gradient perturbation | Theoretical Worst-Case Bounds | **Negligible**: $< 0.006$ AUC variation across $110\times \epsilon$ ($\sigma \in [0.3, 2.0]$); $\le 0.024$ across full sweep confounded by utility collapse | **Decisive**: $\epsilon \in [0.59, 193.50]$ |
+| **Gradient Clipping** | $C$ | Optimization capacity throttling / underfitting induction | Utility vs. Generalization Gap vs. Empirical Vulnerability | **Decisive at $\sigma=0$**: $0.33$ AUC swing across $C$ ($0.5138 \to 0.8421$) | None ($\epsilon = \infty$) |
+| **Gaussian Noise** | $\sigma$ | Stochastic gradient perturbation; dominates the optimization outcome at relaxed $C$ | Theoretical Worst-Case Bounds | **Regime-dependent**: mean paired $\Delta$AUC $-0.0042$/$-0.0014$ ($\sigma=1.1/0.3$) at $C=1$; $-0.036$/$-0.108$ at $C=5$ and $-0.207$/$-0.278$ at $C=10$; $\approx -0.34$ at $C=50$ (training collapse) | **Decisive**: $\epsilon \in [0.59, 193.50]$ |
 
 #### 2. Mechanistic Decomposition: Two Independent Axes
 
@@ -382,7 +390,28 @@ Four core figures tell the complete empirical story:
 
 #### 4. Central Paper Thesis
 
-> **Central Claim**: DP-SGD's empirical defense against global-threshold Membership Inference Attacks (MIA) on CIFAR-10 across loss, confidence, and modified entropy stems from **clipping-induced underfitting**, not noise injection. Once per-sample gradients are clipped tight enough to prevent fitting ($C \le 1.0$), sample memorization is eliminated and the generalization gap collapses ($+49.11\% \to \le +3.43\%$), dropping global-threshold MIA AUC across all three signals to near-random guessing ($0.5135 - 0.5231$ across $C \le 1.0$ at $\sigma=0.0$; $0.5186 - 0.5239$ across practical $\sigma \in [0.30, 2.00]$, with $\sigma=5.00$ reaching $0.4980 - 0.5019$ only via catastrophic model collapse) with effectively zero memorization signal remaining for additive noise to obscure—even across an over $110\times$ variation in $\epsilon$ ($193.50 \to 1.71$). Relaxing $C$ to $50.0$ allows the model to fit and memorize, restoring near-baseline vulnerability ($0.8421$ AUC) despite clipping being active. In the low-gap regime ($\Delta_{\text{gen}} \in [1.91\%, 3.43\%]$), clipping-only and DP-SGD points co-locate within overlapping 95% bootstrap confidence intervals, while high-gap points exhibit a ~0.016 AUC vertical separation between $C=50.0$ and the unclipped baseline. These results demonstrate that empirical threshold attack defense is mediated by underfitting rather than stochastic perturbation.
+> **Central Claim**: DP-SGD's empirical defense against global-threshold MIA on subsampled CIFAR-10 is **regime-dependent**. At $C=1.0$ (the tight bound tested with noise) it is dominated by clipping-induced underfitting: pure clipping reproduces the defended state (AUC 0.5230 vs 0.5186–0.5239), the mean paired contribution of noise is $-0.0042$ AUC at $\sigma=1.1$ ($-0.0014$ at $\sigma=0.3$), and a matched Poisson-sampling control shows the unclipped baseline's vulnerability is not a sampling artifact. At relaxed bounds ($C \ge 5$) noise has first-order effects (paired $\Delta$AUC $-0.036$ to $-0.341$) accompanied by regularization or training collapse. Across all 22 configurations (66 models), attack AUC is closely associated with the generalization gap rather than $\epsilon$; empirical defense and formal $(\epsilon,\delta)$ guarantees are separate properties, and neither mechanism substitutes for the other.
+
+### Control Experiments: Matched Sampling and Noise at Relaxed Clipping Bounds
+
+Two controls close the gaps identified in external review (21 runs, seeds 42--44; the original 45 checkpoints are untouched):
+
+**1. Matched Poisson-sampling unclipped baseline.** The non-private baseline is retrained through Opacus's `make_private` with zero noise and a no-op clipping bound ($C=10^9$), matching Poisson sampling, per-sample gradients, DPOptimizer normalization (constant expected batch size), optimizer, steps (78/epoch, 3,900 total), and seeds of the DP runs. Result: attack AUC $0.8593$ [0.8548, 0.8638] versus $0.8578$ for the shuffled baseline (paired per-seed $\Delta$AUC $+0.0015 \pm 0.0043$, mixed sign) — **the unclipped baseline's vulnerability is not a sampling artifact**.
+
+**2. Noise at relaxed clipping bounds.** Full DP-SGD at $\sigma \in \{0.3, 1.1\}$ across $C \in \{5, 10, 50\}$, evaluated against pure clipping at the same bound via paired per-seed differences:
+
+| $C$ | $\Delta$AUC ($\sigma=0.3$) | $\Delta$AUC ($\sigma=1.1$) | Regime |
+|---|---|---|---|
+| 1.0 | $-0.0014$ (3/3 seeds) | $-0.0042$ (3/3) | Tight bound (original noise sweep): mean paired $\Delta$AUC $-0.0042$/$-0.0014$ ($\sigma=1.1/0.3$) |
+| 5.0 | $-0.0362$ (acc $46.67\%$ vs $45.34\%$) | $-0.1084$ (acc $19.72\%$) | Small noise regularizes; large noise degrades |
+| 10.0 | $-0.2066$ (acc $41.46\%$) | $-0.2781$ (acc $9.96\%$) | First-order noise effects |
+| 50.0 | $-0.3411$ (acc $10.02\%$) | $-0.3392$ (acc $10.03\%$) | Training collapse ($\sigma=1.1$ diverges, train loss $\sim 10^5$) |
+
+**Interpretation:** the decomposition is regime-dependent. At the tight bound $C=1.0$ (the bound used in the original noise sweep), clipping-induced underfitting dominates and the mean paired contribution of noise is $-0.0042$ AUC at $\sigma=1.1$ ($-0.0014$ at $\sigma=0.3$). At relaxed bounds noise has first-order empirical effects — accompanied by optimization-level changes it shares with clipping (regularization at $\sigma=0.3$, training collapse at $\sigma=1.1$ or $C=50$) — consistent with attack AUC tracking the generalization gap across all 22 configurations (66 models) rather than $\epsilon$. This association is observational; our design does not isolate the causal pathway. Empirical defense and formal $(\epsilon, \delta)$ guarantees are separate properties; neither mechanism substitutes for the other.
+
+> [!NOTE]
+> **Deployment caveat**: the seeded runs, released diagnostics, and archived score vectors support research verification only ? they are **not a deployment-grade DP guarantee**. Production use requires Opacus's `secure_mode=True` (secure RNG), end-to-end determinism audits, and a formal privacy review.
+> **Privacy accounting**: all $\epsilon$ values are produced by Opacus's default **PRV accountant** (`PrivacyEngine()` with no accountant argument), not RDP. Verified numerically: recorded $\epsilon=4.091074$ at $\sigma=1.1$ matches PRV (4.087 at nominal steps) and not RDP (4.446). Poisson sampling randomizes *batch size*, not the number of steps per epoch (78 steps/epoch, sampling rate $1/78$, batch $64.0 \pm 8.1$); all runs log `sample_rate`, `steps_per_epoch`, `total_optimizer_steps`, `accountant_history`, and batch-size statistics in their checkpoint metadata.
 
 ---
 
@@ -398,7 +427,7 @@ While our empirical findings across 45 verified checkpoints are conclusive for t
 ### 2. Stronger State-Dependent Attacks (LiRA & Shadow Models)
 - **The Core Scientific Hypothesis**: Advanced membership inference attacks—most notably the **Likelihood Ratio Attack (LiRA; Carlini et al., 2022)** and **shadow model ensembles (Shokri et al., 2017)**—train parametric Gaussian models on query outputs across multiple out-of-bag shadow networks. These attacks probe higher-order, per-sample statistical representations rather than aggregate loss margins.
 - **The Open Question**: Does pure gradient clipping ($\sigma=0.0$) leave subtle, sample-specific parameter representations that a parametric attack like LiRA could extract, which calibrated Gaussian noise ($\sigma > 0$) successfully destroys?
-- **Future Direction**: We frame this not as a caveat that weakens our findings, but as an exciting open frontier. Our clean baseline establishes that threshold attacks across the signal family are completely blind to Gaussian noise injection once clipping is enforced. Benchmarking LiRA across our multi-seed clipping vs. noise matrix will isolate the exact point at which additive noise transitions from theoretically certified to empirically indispensable.
+- **Future Direction**: We frame this not as a caveat that weakens our findings, but as an exciting open frontier. Our clean baseline shows that, at the evaluated bound $C=1.0$, threshold attacks across the signal family detect no systematic benefit from Gaussian noise once clipping is enforced. Benchmarking LiRA across our multi-seed clipping vs. noise matrix will show whether additive noise contributes protection that threshold attacks cannot measure.
 
 ### 3. Contingency on Tight-Clipping Underfitting Regime
 - **Underfitting Prerequisite**: Our defense finding is strictly contingent on operating in the tight-clipping regime ($C \le 1.0$) where clipping prevents fitting and collapses the generalization gap.
@@ -420,7 +449,7 @@ While our empirical findings across 45 verified checkpoints are conclusive for t
 1. **Decoupling Optimization from Formal Privacy Accounting**:
    In the existing literature, DP-SGD is predominantly treated as a monolithic black box, with Gaussian noise injection credited for both formal mathematical bounds and observed empirical privacy gains. Our multi-seed empirical finding demonstrates that this conflates two independent mechanisms (scoped specifically to one architecture, one dataset, and one attack):
    - **Clipping ($C$)** is an optimization bottleneck. The mechanism is underfitting: clipping caps the effective per-sample gradient contribution, the model never fits the training set (train loss ~1.84–1.88), and test accuracy falls ~12.5 percentage points. While ideal generalization techniques would close the train-test gap while maintaining test accuracy, clipping merely prevents learning through optimization capacity throttling. It eliminates the memorization signal that drives first-order MIA vulnerability directly through optimization failure.
-   - **Noise ($\sigma$)** is a theoretical privacy mechanism. It establishes the worst-case $(\epsilon, \delta)$ guarantee required for cryptographic and legal certification, but adds virtually zero empirical defense against standard threshold attacks across practical operating regimes ($\sigma \in [0.30, 2.00]$) once $C=1.0$ is in place; further reduction to exact randomness at $\sigma = 5.00$ ($0.4995$ AUC) is entirely confounded by catastrophic model collapse ($13.75\%$ accuracy).
+   - **Noise ($\sigma$)** is a theoretical privacy mechanism. Together with sensitivity-bounding clipping, calibrated noise supports the worst-case $(\epsilon, \delta)$ guarantee under the assumptions of the accounted mechanism, and its **empirical** role is regime-dependent: at the tight bound $C=1.0$ the mean paired contribution is $-0.0042$ AUC at $\sigma=1.1$ ($-0.0014$ at $\sigma=0.3$), while at relaxed bounds noise has first-order effects accompanied by regularization ($\sigma=0.3$) or training collapse ($\sigma=1.1$ at $C \ge 10$; both noise levels at $C=50$). The apparent randomness at $\sigma = 5.00$ (AUC $0.4995$) is confounded by catastrophic model collapse (13.75% accuracy) and is not proof of exact randomness.
 
 2. **Practical Guidance for Private ML Practitioners**:
    - **The $C=1.0$ Default**: Setting $C=1.0$ provides strong empirical resistance to first-order threshold attacks out of the box, but enforces an unavoidable ~12.5 percentage point drop on CIFAR-10 utility.
@@ -480,14 +509,27 @@ Weights load directly into the appropriate model class (`SampleCNN` or `CifarCNN
 
 If you find this codebase, empirical benchmarks, or research findings useful in your work, please cite:
 
+This repository is research software with an archived, reproducible experimental record. Cite it as software, and cite the manuscript separately if you use the findings:
+
 ```bibtex
-@article{panja2026dpsgd,
-  title   = {Empirical Deconstruction of DP-SGD: Clipping-Induced Underfitting as the Primary Driver of Threshold MIA Defense},
-  author  = {Panja, Srinjay and others},
-  year    = {2026},
-  url     = {https://github.com/Bucke200/DP-SGD}
+@software{panja2026dpsgd,
+  title       = {DP-SGD: Disentangling Gradient Clipping and Gaussian Noise in DP-SGD (code and experiments)},
+  author      = {Panja, Srinjay},
+  year        = {2026},
+  url         = {https://github.com/Bucke200/DP-SGD},
+  license     = {MIT}
+}
+
+@misc{panja2026dpsgdpreprint,
+  title        = {Disentangling Gradient Clipping and Gaussian Noise in DP-SGD: An Empirical Study of Membership Inference Risk},
+  author       = {Panja, Srinjay},
+  year         = {2026},
+  howpublished = {Preprint, not peer reviewed. Compiled IEEE-formatted PDF available in this repository at \texttt{ieee/main.pdf}},
+  url          = {https://github.com/Bucke200/DP-SGD}
 }
 ```
+
+> The manuscript is a **preprint**. It has not been submitted for peer review and is not published by IEEE. No arXiv posting exists at present; this entry will be updated with the preprint server URL once one is created.
 
 ---
 

@@ -1,6 +1,12 @@
 import random
+from pathlib import Path
 import numpy as np
 import torch
+
+
+def portable_checkpoint_path(value: str) -> Path:
+    """Read archived manifest paths written with Windows or POSIX separators."""
+    return Path(value.replace("\\", "/"))
 
 
 def set_seed(seed: int = 42) -> None:

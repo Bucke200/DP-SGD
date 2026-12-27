@@ -15,13 +15,21 @@
       43,
       44
     ],
-    "scoring_wall_clock_seconds": 130.39
+    "scoring_wall_clock_seconds": 130.39,
+    "fdr_family": "non-duplicate tests (loss + mentr)",
+    "n_family_tests": 90,
+    "family_signals": [
+      "loss",
+      "mentr"
+    ],
+    "duplicate_signal": "confidence (rank-equivalent to loss under a global threshold; inherits the loss verdict)"
   },
   "summary": {
-    "n_uncorrected_significant_two_sided": 115,
-    "n_bh_significant_two_sided": 112,
-    "n_uncorrected_significant_greater": 122,
-    "n_bh_significant_greater": 118
+    "family": "90 non-duplicate tests (loss + mentr)",
+    "n_uncorrected_significant_two_sided": 77,
+    "n_bh_significant_two_sided": 75,
+    "n_uncorrected_significant_greater": 81,
+    "n_bh_significant_greater": 79
   },
   "aggregates": {
     "epsilon_baseline": {
@@ -1835,7 +1843,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 1,
@@ -1861,7 +1874,13 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 2,
@@ -1887,7 +1906,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 3,
@@ -1913,7 +1937,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 4,
@@ -1939,7 +1968,13 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 5,
@@ -1965,7 +2000,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 6,
@@ -1991,7 +2031,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 7,
@@ -2017,7 +2062,13 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 8,
@@ -2043,7 +2094,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 9,
@@ -2069,7 +2125,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.006088764919748172,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.012177529839496343,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.006088764919748172,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 10,
@@ -2095,7 +2156,13 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.006088764919748172,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.012177529839496343,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.006088764919748172,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 11,
@@ -2116,12 +2183,17 @@
       "uncorrected_p": 0.0064744097892475445,
       "p_value_greater": 0.0032372048946237722,
       "significant_uncorrected": true,
-      "bh_q_value": 0.009298354484557644,
+      "bh_q_value": 0.009249156841782206,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.004649177242278822,
+      "bh_q_value_greater": 0.004624578420891103,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.009298354484557644,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.004649177242278822,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 12,
@@ -2147,7 +2219,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 1.6805158512670205e-07,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 3.361031702534041e-07,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 1.6805158512670205e-07,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 13,
@@ -2173,7 +2250,13 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 1.6805158512670205e-07,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 3.361031702534041e-07,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 1.6805158512670205e-07,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 14,
@@ -2194,12 +2277,17 @@
       "uncorrected_p": 8.891072467290024e-08,
       "p_value_greater": 4.445536233645012e-08,
       "significant_uncorrected": true,
-      "bh_q_value": 3.0007369577103834e-07,
+      "bh_q_value": 2.9636908224300084e-07,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 1.5003684788551917e-07,
+      "bh_q_value_greater": 1.4818454112150042e-07,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 3.0007369577103834e-07,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 1.5003684788551917e-07,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 15,
@@ -2220,12 +2308,17 @@
       "uncorrected_p": 0.000986452988333459,
       "p_value_greater": 0.0004932264941667295,
       "significant_uncorrected": true,
-      "bh_q_value": 0.0016044717280122526,
+      "bh_q_value": 0.0016399280363240526,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.0008022358640061263,
+      "bh_q_value_greater": 0.0008199640181620263,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0016044717280122526,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0008022358640061263,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 16,
@@ -2246,12 +2339,18 @@
       "uncorrected_p": 0.000986452988333459,
       "p_value_greater": 0.0004932264941667295,
       "significant_uncorrected": true,
-      "bh_q_value": 0.0016044717280122526,
+      "bh_q_value": 0.0016399280363240526,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.0008022358640061263,
+      "bh_q_value_greater": 0.0008199640181620263,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.0016044717280122526,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0008022358640061263,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 17,
@@ -2277,7 +2376,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0012854148169972688,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0025708296339945376,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0012854148169972688,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 18,
@@ -2303,7 +2407,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.007246005596976431,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.014492011193952862,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.007246005596976431,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 19,
@@ -2329,7 +2438,13 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.007246005596976431,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.014492011193952862,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.007246005596976431,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 20,
@@ -2350,12 +2465,17 @@
       "uncorrected_p": 0.010784756533382027,
       "p_value_greater": 0.005392378266691014,
       "significant_uncorrected": true,
-      "bh_q_value": 0.014135360504918192,
+      "bh_q_value": 0.014067073739193948,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.007067680252459096,
+      "bh_q_value_greater": 0.007033536869596974,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.014135360504918192,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.007067680252459096,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 21,
@@ -2381,7 +2501,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 1.4892688300730554e-06,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 2.978537660146111e-06,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 1.4892688300730554e-06,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 22,
@@ -2407,7 +2532,13 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 1.4892688300730554e-06,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 2.978537660146111e-06,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 1.4892688300730554e-06,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 23,
@@ -2428,12 +2559,17 @@
       "uncorrected_p": 9.034526569143393e-07,
       "p_value_greater": 4.517263284571696e-07,
       "significant_uncorrected": true,
-      "bh_q_value": 2.651437145292083e-06,
+      "bh_q_value": 2.622927068460985e-06,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 1.3257185726460414e-06,
+      "bh_q_value_greater": 1.3114635342304924e-06,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 2.651437145292083e-06,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 1.3257185726460414e-06,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 24,
@@ -2454,12 +2590,17 @@
       "uncorrected_p": 0.0007770821075894815,
       "p_value_greater": 0.00038854105379474075,
       "significant_uncorrected": true,
-      "bh_q_value": 0.0013279251205643037,
+      "bh_q_value": 0.0013449498015971795,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.0006639625602821519,
+      "bh_q_value_greater": 0.0006724749007985897,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0013279251205643037,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0006639625602821519,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 25,
@@ -2480,12 +2621,18 @@
       "uncorrected_p": 0.0007770821075894815,
       "p_value_greater": 0.00038854105379474075,
       "significant_uncorrected": true,
-      "bh_q_value": 0.0013279251205643037,
+      "bh_q_value": 0.0013449498015971795,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.0006639625602821519,
+      "bh_q_value_greater": 0.0006724749007985897,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.0013279251205643037,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0006639625602821519,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 26,
@@ -2506,12 +2653,17 @@
       "uncorrected_p": 0.001432885864097948,
       "p_value_greater": 0.000716442932048974,
       "significant_uncorrected": true,
-      "bh_q_value": 0.00226486743650354,
+      "bh_q_value": 0.0022781122753135026,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.00113243371825177,
+      "bh_q_value_greater": 0.0011390561376567513,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.00226486743650354,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.00113243371825177,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 27,
@@ -2532,12 +2684,17 @@
       "uncorrected_p": 0.0258575074053159,
       "p_value_greater": 0.01292875370265795,
       "significant_uncorrected": true,
-      "bh_q_value": 0.03262395794128642,
+      "bh_q_value": 0.032777122063076494,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.01631197897064321,
+      "bh_q_value_greater": 0.016388561031538247,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.03262395794128642,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.01631197897064321,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 28,
@@ -2558,12 +2715,18 @@
       "uncorrected_p": 0.0258575074053159,
       "p_value_greater": 0.01292875370265795,
       "significant_uncorrected": true,
-      "bh_q_value": 0.03262395794128642,
+      "bh_q_value": 0.032777122063076494,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.01631197897064321,
+      "bh_q_value_greater": 0.016388561031538247,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.03262395794128642,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.01631197897064321,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 29,
@@ -2589,7 +2752,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.016679977171839108,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.033359954343678215,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.016679977171839108,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 30,
@@ -2610,12 +2778,17 @@
       "uncorrected_p": 3.2258887415888755e-06,
       "p_value_greater": 1.6129443707944378e-06,
       "significant_uncorrected": true,
-      "bh_q_value": 8.37490346374035e-06,
+      "bh_q_value": 8.539117257147023e-06,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 4.187451731870175e-06,
+      "bh_q_value_greater": 4.269558628573512e-06,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 8.37490346374035e-06,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 4.187451731870175e-06,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 31,
@@ -2636,12 +2809,18 @@
       "uncorrected_p": 3.2258887415888755e-06,
       "p_value_greater": 1.6129443707944378e-06,
       "significant_uncorrected": true,
-      "bh_q_value": 8.37490346374035e-06,
+      "bh_q_value": 8.539117257147023e-06,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 4.187451731870175e-06,
+      "bh_q_value_greater": 4.269558628573512e-06,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 8.37490346374035e-06,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 4.187451731870175e-06,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 32,
@@ -2667,7 +2846,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 4.907495922985665e-06,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 9.81499184597133e-06,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 4.907495922985665e-06,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 33,
@@ -2688,12 +2872,17 @@
       "uncorrected_p": 0.000627195430963232,
       "p_value_greater": 0.000313597715481616,
       "significant_uncorrected": true,
-      "bh_q_value": 0.0011105569912769413,
+      "bh_q_value": 0.0011178155337035881,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.0005552784956384707,
+      "bh_q_value_greater": 0.0005589077668517941,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0011105569912769413,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0005552784956384707,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 34,
@@ -2714,12 +2903,18 @@
       "uncorrected_p": 0.000627195430963232,
       "p_value_greater": 0.000313597715481616,
       "significant_uncorrected": true,
-      "bh_q_value": 0.0011105569912769413,
+      "bh_q_value": 0.0011178155337035881,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.0005552784956384707,
+      "bh_q_value_greater": 0.0005589077668517941,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.0011105569912769413,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0005552784956384707,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 35,
@@ -2740,12 +2935,17 @@
       "uncorrected_p": 0.0010021782444202543,
       "p_value_greater": 0.0005010891222101271,
       "significant_uncorrected": true,
-      "bh_q_value": 0.00161064360710398,
+      "bh_q_value": 0.0016399280363240526,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.00080532180355199,
+      "bh_q_value_greater": 0.0008199640181620263,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.00161064360710398,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.00080532180355199,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 36,
@@ -2766,12 +2966,17 @@
       "uncorrected_p": 0.03183398051012542,
       "p_value_greater": 0.01591699025506271,
       "significant_uncorrected": true,
-      "bh_q_value": 0.03906897608060847,
+      "bh_q_value": 0.03924737323166148,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.019534488040304235,
+      "bh_q_value_greater": 0.01962368661583074,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.03906897608060847,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.019534488040304235,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 37,
@@ -2792,12 +2997,18 @@
       "uncorrected_p": 0.03183398051012542,
       "p_value_greater": 0.01591699025506271,
       "significant_uncorrected": true,
-      "bh_q_value": 0.03906897608060847,
+      "bh_q_value": 0.03924737323166148,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.019534488040304235,
+      "bh_q_value_greater": 0.01962368661583074,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.03906897608060847,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.019534488040304235,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 38,
@@ -2823,7 +3034,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.020990047837055374,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.04198009567411075,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.020990047837055374,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 39,
@@ -2844,12 +3060,17 @@
       "uncorrected_p": 2.9310997616105177e-06,
       "p_value_greater": 1.4655498808052588e-06,
       "significant_uncorrected": true,
-      "bh_q_value": 7.913969356348398e-06,
+      "bh_q_value": 7.993908440755957e-06,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 3.956984678174199e-06,
+      "bh_q_value_greater": 3.996954220377979e-06,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 7.913969356348398e-06,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 3.956984678174199e-06,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 40,
@@ -2870,12 +3091,18 @@
       "uncorrected_p": 2.9310997616105177e-06,
       "p_value_greater": 1.4655498808052588e-06,
       "significant_uncorrected": true,
-      "bh_q_value": 7.913969356348398e-06,
+      "bh_q_value": 7.993908440755957e-06,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 3.956984678174199e-06,
+      "bh_q_value_greater": 3.996954220377979e-06,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 7.913969356348398e-06,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 3.956984678174199e-06,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 41,
@@ -2896,12 +3123,17 @@
       "uncorrected_p": 3.5249427191817567e-06,
       "p_value_greater": 1.7624713595908784e-06,
       "significant_uncorrected": true,
-      "bh_q_value": 8.978627680934663e-06,
+      "bh_q_value": 9.064138420753089e-06,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 4.4893138404673315e-06,
+      "bh_q_value_greater": 4.532069210376544e-06,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 8.978627680934663e-06,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 4.4893138404673315e-06,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 42,
@@ -2922,12 +3154,17 @@
       "uncorrected_p": 0.00043487991021903187,
       "p_value_greater": 0.00021743995510951593,
       "significant_uncorrected": true,
-      "bh_q_value": 0.0008503767827392725,
+      "bh_q_value": 0.0008627010839383924,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.00042518839136963625,
+      "bh_q_value_greater": 0.0004313505419691962,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0008503767827392725,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.00042518839136963625,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 43,
@@ -2948,12 +3185,18 @@
       "uncorrected_p": 0.00043487991021903187,
       "p_value_greater": 0.00021743995510951593,
       "significant_uncorrected": true,
-      "bh_q_value": 0.0008503767827392725,
+      "bh_q_value": 0.0008627010839383924,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.00042518839136963625,
+      "bh_q_value_greater": 0.0004313505419691962,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.0008503767827392725,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.00042518839136963625,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 44,
@@ -2974,12 +3217,17 @@
       "uncorrected_p": 0.0006334288024320333,
       "p_value_greater": 0.00031671440121601663,
       "significant_uncorrected": true,
-      "bh_q_value": 0.0011105569912769413,
+      "bh_q_value": 0.0011178155337035881,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.0005552784956384707,
+      "bh_q_value_greater": 0.0005589077668517941,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0011105569912769413,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0005552784956384707,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 45,
@@ -3005,7 +3253,12 @@
       "bh_verdict": "Not Significant",
       "bh_q_value_greater": 0.034104144426072534,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.06820828885214507,
+      "bh_significant_full_family_135": false,
+      "bh_q_value_greater_full_family_135": 0.034104144426072534,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 46,
@@ -3031,7 +3284,13 @@
       "bh_verdict": "Not Significant",
       "bh_q_value_greater": 0.034104144426072534,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.06820828885214507,
+      "bh_significant_full_family_135": false,
+      "bh_q_value_greater_full_family_135": 0.034104144426072534,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 47,
@@ -3052,12 +3311,17 @@
       "uncorrected_p": 0.060110149394186456,
       "p_value_greater": 0.030055074697093228,
       "significant_uncorrected": false,
-      "bh_q_value": 0.06877008617131501,
+      "bh_q_value": 0.06847991703135166,
       "bh_significant": false,
       "bh_verdict": "Not Significant",
-      "bh_q_value_greater": 0.034385043085657506,
+      "bh_q_value_greater": 0.03423995851567583,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.06877008617131501,
+      "bh_significant_full_family_135": false,
+      "bh_q_value_greater_full_family_135": 0.034385043085657506,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 48,
@@ -3083,7 +3347,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 5.13388778615582e-06,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 1.026777557231164e-05,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 5.13388778615582e-06,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 49,
@@ -3109,7 +3378,13 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 5.13388778615582e-06,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 1.026777557231164e-05,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 5.13388778615582e-06,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 50,
@@ -3135,7 +3410,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 5.13388778615582e-06,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 1.026777557231164e-05,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 5.13388778615582e-06,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 51,
@@ -3156,12 +3436,17 @@
       "uncorrected_p": 0.0009544585446465478,
       "p_value_greater": 0.0004772292723232739,
       "significant_uncorrected": true,
-      "bh_q_value": 0.0015907642410775797,
+      "bh_q_value": 0.001620778660720553,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.0007953821205387899,
+      "bh_q_value_greater": 0.0008103893303602765,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0015907642410775797,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0007953821205387899,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 52,
@@ -3182,12 +3467,18 @@
       "uncorrected_p": 0.0009544585446465478,
       "p_value_greater": 0.0004772292723232739,
       "significant_uncorrected": true,
-      "bh_q_value": 0.0015907642410775797,
+      "bh_q_value": 0.001620778660720553,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.0007953821205387899,
+      "bh_q_value_greater": 0.0008103893303602765,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.0015907642410775797,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0007953821205387899,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 53,
@@ -3208,12 +3499,17 @@
       "uncorrected_p": 0.001442804441031885,
       "p_value_greater": 0.0007214022205159425,
       "significant_uncorrected": true,
-      "bh_q_value": 0.00226486743650354,
+      "bh_q_value": 0.0022781122753135026,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.00113243371825177,
+      "bh_q_value_greater": 0.0011390561376567513,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.00226486743650354,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.00113243371825177,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 54,
@@ -3239,7 +3535,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.006088764919748172,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.012177529839496343,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.006088764919748172,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 55,
@@ -3265,7 +3566,13 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.006088764919748172,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.012177529839496343,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.006088764919748172,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 56,
@@ -3286,12 +3593,17 @@
       "uncorrected_p": 0.008611809482330446,
       "p_value_greater": 0.004305904741165223,
       "significant_uncorrected": true,
-      "bh_q_value": 0.012177529839496343,
+      "bh_q_value": 0.01211035708452719,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.006088764919748172,
+      "bh_q_value_greater": 0.006055178542263595,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.012177529839496343,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.006088764919748172,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 57,
@@ -3317,7 +3629,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 5.13388778615582e-06,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 1.026777557231164e-05,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 5.13388778615582e-06,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 58,
@@ -3343,7 +3660,13 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 5.13388778615582e-06,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 1.026777557231164e-05,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 5.13388778615582e-06,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 59,
@@ -3369,7 +3692,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 5.13388778615582e-06,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 1.026777557231164e-05,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 5.13388778615582e-06,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 60,
@@ -3395,7 +3723,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 4.199307078475761e-05,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 8.398614156951522e-05,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 4.199307078475761e-05,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 61,
@@ -3421,7 +3754,13 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 4.199307078475761e-05,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 8.398614156951522e-05,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 4.199307078475761e-05,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 62,
@@ -3442,12 +3781,17 @@
       "uncorrected_p": 3.4409894460065316e-05,
       "p_value_greater": 1.7204947230032658e-05,
       "significant_uncorrected": true,
-      "bh_q_value": 7.258337112670027e-05,
+      "bh_q_value": 7.202070933502044e-05,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 3.629168556335014e-05,
+      "bh_q_value_greater": 3.601035466751022e-05,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 7.258337112670027e-05,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 3.629168556335014e-05,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 63,
@@ -3473,7 +3817,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0027110961395006763,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0054221922790013526,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0027110961395006763,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 64,
@@ -3499,7 +3848,13 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0027110961395006763,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.0054221922790013526,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0027110961395006763,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 65,
@@ -3520,12 +3875,17 @@
       "uncorrected_p": 0.002232880186781831,
       "p_value_greater": 0.0011164400933909155,
       "significant_uncorrected": true,
-      "bh_q_value": 0.0034254411956312182,
+      "bh_q_value": 0.003406088420514657,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.0017127205978156091,
+      "bh_q_value_greater": 0.0017030442102573286,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0034254411956312182,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0017127205978156091,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 66,
@@ -3551,7 +3911,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 6.603316472979371e-07,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 1.3206632945958743e-06,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 6.603316472979371e-07,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 67,
@@ -3577,7 +3942,13 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 6.603316472979371e-07,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 1.3206632945958743e-06,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 6.603316472979371e-07,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 68,
@@ -3598,12 +3969,17 @@
       "uncorrected_p": 3.742614434744604e-07,
       "p_value_greater": 1.871307217372302e-07,
       "significant_uncorrected": true,
-      "bh_q_value": 1.1750068574198174e-06,
+      "bh_q_value": 1.1615010314724632e-06,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 5.875034287099087e-07,
+      "bh_q_value_greater": 5.807505157362316e-07,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 1.1750068574198174e-06,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 5.875034287099087e-07,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 69,
@@ -3629,7 +4005,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 2.4068856885393984e-05,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 4.813771377078797e-05,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 2.4068856885393984e-05,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 70,
@@ -3655,7 +4036,13 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 2.4068856885393984e-05,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 4.813771377078797e-05,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 2.4068856885393984e-05,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 71,
@@ -3676,12 +4063,17 @@
       "uncorrected_p": 2.040709695174951e-05,
       "p_value_greater": 1.0203548475874754e-05,
       "significant_uncorrected": true,
-      "bh_q_value": 4.516324735223252e-05,
+      "bh_q_value": 4.479606647945014e-05,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 2.258162367611626e-05,
+      "bh_q_value_greater": 2.239803323972507e-05,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 4.516324735223252e-05,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 2.258162367611626e-05,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 72,
@@ -3702,12 +4094,17 @@
       "uncorrected_p": 0.6919263357804717,
       "p_value_greater": 0.34596316789023585,
       "significant_uncorrected": false,
-      "bh_q_value": 0.7130538574836922,
+      "bh_q_value": 0.715785864600488,
       "bh_significant": false,
       "bh_verdict": "Not Significant",
-      "bh_q_value_greater": 0.36775612334788854,
+      "bh_q_value_greater": 0.3706748227395384,
       "bh_significant_greater": false,
-      "bh_verdict_greater": "Not Significant"
+      "bh_verdict_greater": "Not Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.7130538574836922,
+      "bh_significant_full_family_135": false,
+      "bh_q_value_greater_full_family_135": 0.36775612334788854,
+      "bh_significant_greater_full_family_135": false
     },
     {
       "test_id": 73,
@@ -3728,12 +4125,18 @@
       "uncorrected_p": 0.6919263357804717,
       "p_value_greater": 0.34596316789023585,
       "significant_uncorrected": false,
-      "bh_q_value": 0.7130538574836922,
+      "bh_q_value": 0.715785864600488,
       "bh_significant": false,
       "bh_verdict": "Not Significant",
-      "bh_q_value_greater": 0.36775612334788854,
+      "bh_q_value_greater": 0.3706748227395384,
       "bh_significant_greater": false,
-      "bh_verdict_greater": "Not Significant"
+      "bh_verdict_greater": "Not Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.7130538574836922,
+      "bh_significant_full_family_135": false,
+      "bh_q_value_greater_full_family_135": 0.36775612334788854,
+      "bh_significant_greater_full_family_135": false
     },
     {
       "test_id": 74,
@@ -3754,12 +4157,17 @@
       "uncorrected_p": 0.879415927424173,
       "p_value_greater": 0.4397079637120865,
       "significant_uncorrected": false,
-      "bh_q_value": 0.8859787328527114,
+      "bh_q_value": 0.879415927424173,
       "bh_significant": false,
       "bh_verdict": "Not Significant",
       "bh_q_value_greater": 0.4601594969079975,
       "bh_significant_greater": false,
-      "bh_verdict_greater": "Not Significant"
+      "bh_verdict_greater": "Not Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.8859787328527114,
+      "bh_significant_full_family_135": false,
+      "bh_q_value_greater_full_family_135": 0.4601594969079975,
+      "bh_significant_greater_full_family_135": false
     },
     {
       "test_id": 75,
@@ -3785,7 +4193,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.006456220126987088,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.012912440253974176,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.006456220126987088,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 76,
@@ -3811,7 +4224,13 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.006456220126987088,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.012912440253974176,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.006456220126987088,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 77,
@@ -3832,12 +4251,17 @@
       "uncorrected_p": 0.009091124211766647,
       "p_value_greater": 0.004545562105883323,
       "significant_uncorrected": true,
-      "bh_q_value": 0.012273017685884974,
+      "bh_q_value": 0.01221195789640296,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.006136508842942487,
+      "bh_q_value_greater": 0.00610597894820148,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.012273017685884974,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.006136508842942487,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 78,
@@ -3863,7 +4287,12 @@
       "bh_verdict": "Not Significant",
       "bh_q_value_greater": 0.050598274845674134,
       "bh_significant_greater": false,
-      "bh_verdict_greater": "Not Significant"
+      "bh_verdict_greater": "Not Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.10119654969134827,
+      "bh_significant_full_family_135": false,
+      "bh_q_value_greater_full_family_135": 0.050598274845674134,
+      "bh_significant_greater_full_family_135": false
     },
     {
       "test_id": 79,
@@ -3889,7 +4318,13 @@
       "bh_verdict": "Not Significant",
       "bh_q_value_greater": 0.050598274845674134,
       "bh_significant_greater": false,
-      "bh_verdict_greater": "Not Significant"
+      "bh_verdict_greater": "Not Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.10119654969134827,
+      "bh_significant_full_family_135": false,
+      "bh_q_value_greater_full_family_135": 0.050598274845674134,
+      "bh_significant_greater_full_family_135": false
     },
     {
       "test_id": 80,
@@ -3910,12 +4345,17 @@
       "uncorrected_p": 0.04099136730481219,
       "p_value_greater": 0.020495683652406095,
       "significant_uncorrected": true,
-      "bh_q_value": 0.04940923737633612,
+      "bh_q_value": 0.049189640765774624,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.02470461868816806,
+      "bh_q_value_greater": 0.024594820382887312,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.04940923737633612,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.02470461868816806,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 81,
@@ -3939,9 +4379,14 @@
       "bh_q_value": 0.42984698892231704,
       "bh_significant": false,
       "bh_verdict": "Not Significant",
-      "bh_q_value_greater": 0.21664288241684782,
+      "bh_q_value_greater": 0.21751293415346162,
       "bh_significant_greater": false,
-      "bh_verdict_greater": "Not Significant"
+      "bh_verdict_greater": "Not Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.42984698892231704,
+      "bh_significant_full_family_135": false,
+      "bh_q_value_greater_full_family_135": 0.21664288241684782,
+      "bh_significant_greater_full_family_135": false
     },
     {
       "test_id": 82,
@@ -3962,12 +4407,18 @@
       "uncorrected_p": 0.1742049063439034,
       "p_value_greater": 0.0871024531719517,
       "significant_uncorrected": false,
-      "bh_q_value": 0.18965856739054,
+      "bh_q_value": 0.42984698892231704,
       "bh_significant": false,
       "bh_verdict": "Not Significant",
-      "bh_q_value_greater": 0.09482928369527,
+      "bh_q_value_greater": 0.21751293415346162,
       "bh_significant_greater": false,
-      "bh_verdict_greater": "Not Significant"
+      "bh_verdict_greater": "Not Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.18965856739054,
+      "bh_significant_full_family_135": false,
+      "bh_q_value_greater_full_family_135": 0.09482928369527,
+      "bh_significant_greater_full_family_135": false
     },
     {
       "test_id": 83,
@@ -3991,9 +4442,14 @@
       "bh_q_value": 0.8264804847918601,
       "bh_significant": false,
       "bh_verdict": "Not Significant",
-      "bh_q_value_greater": 0.4261539999708029,
+      "bh_q_value_greater": 0.4278251921275511,
       "bh_significant_greater": false,
-      "bh_verdict_greater": "Not Significant"
+      "bh_verdict_greater": "Not Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.8264804847918601,
+      "bh_significant_full_family_135": false,
+      "bh_q_value_greater_full_family_135": 0.4261539999708029,
+      "bh_significant_greater_full_family_135": false
     },
     {
       "test_id": 84,
@@ -4014,12 +4470,17 @@
       "uncorrected_p": 0.5906344144019201,
       "p_value_greater": 0.70468279279904,
       "significant_uncorrected": false,
-      "bh_q_value": 0.6229347339395251,
+      "bh_q_value": 0.6181057825136373,
       "bh_significant": false,
       "bh_verdict": "Not Significant",
-      "bh_q_value_greater": 0.7144588856634797,
+      "bh_q_value_greater": 0.7171347616397475,
       "bh_significant_greater": false,
-      "bh_verdict_greater": "Not Significant"
+      "bh_verdict_greater": "Not Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.6229347339395251,
+      "bh_significant_full_family_135": false,
+      "bh_q_value_greater_full_family_135": 0.7144588856634797,
+      "bh_significant_greater_full_family_135": false
     },
     {
       "test_id": 85,
@@ -4040,12 +4501,18 @@
       "uncorrected_p": 0.6448952594673603,
       "p_value_greater": 0.6775523702663199,
       "significant_uncorrected": false,
-      "bh_q_value": 0.6748903878146794,
+      "bh_q_value": 0.6181057825136373,
       "bh_significant": false,
       "bh_verdict": "Not Significant",
-      "bh_q_value_greater": 0.6929512877723726,
+      "bh_q_value_greater": 0.7171347616397475,
       "bh_significant_greater": false,
-      "bh_verdict_greater": "Not Significant"
+      "bh_verdict_greater": "Not Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.6748903878146794,
+      "bh_significant_full_family_135": false,
+      "bh_q_value_greater_full_family_135": 0.6929512877723726,
+      "bh_significant_greater_full_family_135": false
     },
     {
       "test_id": 86,
@@ -4066,12 +4533,17 @@
       "uncorrected_p": 0.8183921751989914,
       "p_value_greater": 0.5908039124005042,
       "significant_uncorrected": false,
-      "bh_q_value": 0.8306988244501041,
+      "bh_q_value": 0.8275875928978565,
       "bh_significant": false,
       "bh_verdict": "Not Significant",
-      "bh_q_value_greater": 0.6088437265196036,
+      "bh_q_value_greater": 0.61117646110397,
       "bh_significant_greater": false,
-      "bh_verdict_greater": "Not Significant"
+      "bh_verdict_greater": "Not Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.8306988244501041,
+      "bh_significant_full_family_135": false,
+      "bh_q_value_greater_full_family_135": 0.6088437265196036,
+      "bh_significant_greater_full_family_135": false
     },
     {
       "test_id": 87,
@@ -4092,12 +4564,17 @@
       "uncorrected_p": 0.5816668047569438,
       "p_value_greater": 0.7091665976215281,
       "significant_uncorrected": false,
-      "bh_q_value": 0.6183072334030505,
+      "bh_q_value": 0.6158824991544111,
       "bh_significant": false,
       "bh_verdict": "Not Significant",
-      "bh_q_value_greater": 0.7144588856634797,
+      "bh_q_value_greater": 0.7171347616397475,
       "bh_significant_greater": false,
-      "bh_verdict_greater": "Not Significant"
+      "bh_verdict_greater": "Not Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.6183072334030505,
+      "bh_significant_full_family_135": false,
+      "bh_q_value_greater_full_family_135": 0.7144588856634797,
+      "bh_significant_greater_full_family_135": false
     },
     {
       "test_id": 88,
@@ -4118,12 +4595,18 @@
       "uncorrected_p": 0.9168771866116747,
       "p_value_greater": 0.45843859330583736,
       "significant_uncorrected": false,
-      "bh_q_value": 0.9168771866116747,
+      "bh_q_value": 0.6158824991544111,
       "bh_significant": false,
       "bh_verdict": "Not Significant",
-      "bh_q_value_greater": 0.47607084689452345,
+      "bh_q_value_greater": 0.7171347616397475,
       "bh_significant_greater": false,
-      "bh_verdict_greater": "Not Significant"
+      "bh_verdict_greater": "Not Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.9168771866116747,
+      "bh_significant_full_family_135": false,
+      "bh_q_value_greater_full_family_135": 0.47607084689452345,
+      "bh_significant_greater_full_family_135": false
     },
     {
       "test_id": 89,
@@ -4144,12 +4627,17 @@
       "uncorrected_p": 0.30338782344802406,
       "p_value_greater": 0.848306088275988,
       "significant_uncorrected": false,
-      "bh_q_value": 0.327658849323866,
+      "bh_q_value": 0.3289747483171345,
       "bh_significant": false,
       "bh_verdict": "Not Significant",
       "bh_q_value_greater": 0.848306088275988,
       "bh_significant_greater": false,
-      "bh_verdict_greater": "Not Significant"
+      "bh_verdict_greater": "Not Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.327658849323866,
+      "bh_significant_full_family_135": false,
+      "bh_q_value_greater_full_family_135": 0.848306088275988,
+      "bh_significant_greater_full_family_135": false
     },
     {
       "test_id": 90,
@@ -4170,12 +4658,17 @@
       "uncorrected_p": 0.04580978255710767,
       "p_value_greater": 0.022904891278553836,
       "significant_uncorrected": true,
-      "bh_q_value": 0.05377670126269162,
+      "bh_q_value": 0.05354390169012585,
       "bh_significant": false,
       "bh_verdict": "Not Significant",
-      "bh_q_value_greater": 0.02688835063134581,
+      "bh_q_value_greater": 0.026771950845062925,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.05377670126269162,
+      "bh_significant_full_family_135": false,
+      "bh_q_value_greater_full_family_135": 0.02688835063134581,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 91,
@@ -4196,12 +4689,18 @@
       "uncorrected_p": 0.04580978255710767,
       "p_value_greater": 0.022904891278553836,
       "significant_uncorrected": true,
-      "bh_q_value": 0.05377670126269162,
+      "bh_q_value": 0.05354390169012585,
       "bh_significant": false,
       "bh_verdict": "Not Significant",
-      "bh_q_value_greater": 0.02688835063134581,
+      "bh_q_value_greater": 0.026771950845062925,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.05377670126269162,
+      "bh_significant_full_family_135": false,
+      "bh_q_value_greater_full_family_135": 0.02688835063134581,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 92,
@@ -4222,12 +4721,17 @@
       "uncorrected_p": 0.044808695343764374,
       "p_value_greater": 0.022404347671882187,
       "significant_uncorrected": true,
-      "bh_q_value": 0.053532512136355674,
+      "bh_q_value": 0.05306292869656307,
       "bh_significant": false,
       "bh_verdict": "Not Significant",
-      "bh_q_value_greater": 0.026766256068177837,
+      "bh_q_value_greater": 0.026531464348281537,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.053532512136355674,
+      "bh_significant_full_family_135": false,
+      "bh_q_value_greater_full_family_135": 0.026766256068177837,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 93,
@@ -4248,12 +4752,17 @@
       "uncorrected_p": 0.0004973816831383611,
       "p_value_greater": 0.00024869084156918053,
       "significant_uncorrected": true,
-      "bh_q_value": 0.000932590655884427,
+      "bh_q_value": 0.0009524330102649468,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.0004662953279422135,
+      "bh_q_value_greater": 0.0004762165051324734,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.000932590655884427,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0004662953279422135,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 94,
@@ -4274,12 +4783,18 @@
       "uncorrected_p": 0.0004973752489015328,
       "p_value_greater": 0.0002486876244507664,
       "significant_uncorrected": true,
-      "bh_q_value": 0.000932590655884427,
+      "bh_q_value": 0.0009524330102649468,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.0004662953279422135,
+      "bh_q_value_greater": 0.0004762165051324734,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.000932590655884427,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0004662953279422135,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 95,
@@ -4300,12 +4815,17 @@
       "uncorrected_p": 0.000553429274025236,
       "p_value_greater": 0.000276714637012618,
       "significant_uncorrected": true,
-      "bh_q_value": 0.001023465095800094,
+      "bh_q_value": 0.0010376798887973175,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.000511732547900047,
+      "bh_q_value_greater": 0.0005188399443986588,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.001023465095800094,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.000511732547900047,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 96,
@@ -4326,12 +4846,17 @@
       "uncorrected_p": 0.0950315238230403,
       "p_value_greater": 0.04751576191152015,
       "significant_uncorrected": false,
-      "bh_q_value": 0.10515783373861434,
+      "bh_q_value": 0.10559058202560033,
       "bh_significant": false,
       "bh_verdict": "Not Significant",
-      "bh_q_value_greater": 0.05257891686930717,
+      "bh_q_value_greater": 0.052795291012800165,
       "bh_significant_greater": false,
-      "bh_verdict_greater": "Not Significant"
+      "bh_verdict_greater": "Not Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.10515783373861434,
+      "bh_significant_full_family_135": false,
+      "bh_q_value_greater_full_family_135": 0.05257891686930717,
+      "bh_significant_greater_full_family_135": false
     },
     {
       "test_id": 97,
@@ -4352,12 +4877,18 @@
       "uncorrected_p": 0.09503152382304407,
       "p_value_greater": 0.047515761911522035,
       "significant_uncorrected": false,
-      "bh_q_value": 0.10515783373861434,
+      "bh_q_value": 0.10559058202560033,
       "bh_significant": false,
       "bh_verdict": "Not Significant",
-      "bh_q_value_greater": 0.05257891686930717,
+      "bh_q_value_greater": 0.052795291012800165,
       "bh_significant_greater": false,
-      "bh_verdict_greater": "Not Significant"
+      "bh_verdict_greater": "Not Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.10515783373861434,
+      "bh_significant_full_family_135": false,
+      "bh_q_value_greater_full_family_135": 0.05257891686930717,
+      "bh_significant_greater_full_family_135": false
     },
     {
       "test_id": 98,
@@ -4383,7 +4914,12 @@
       "bh_verdict": "Not Significant",
       "bh_q_value_greater": 0.06685406260451374,
       "bh_significant_greater": false,
-      "bh_verdict_greater": "Not Significant"
+      "bh_verdict_greater": "Not Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.13370812520902747,
+      "bh_significant_full_family_135": false,
+      "bh_q_value_greater_full_family_135": 0.06685406260451374,
+      "bh_significant_greater_full_family_135": false
     },
     {
       "test_id": 99,
@@ -4404,12 +4940,17 @@
       "uncorrected_p": 0.0031757171515939455,
       "p_value_greater": 0.0015878585757969728,
       "significant_uncorrected": true,
-      "bh_q_value": 0.004711228741375633,
+      "bh_q_value": 0.004685484322023854,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.0023556143706878166,
+      "bh_q_value_greater": 0.002342742161011927,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.004711228741375633,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0023556143706878166,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 100,
@@ -4430,12 +4971,18 @@
       "uncorrected_p": 0.003175681544959913,
       "p_value_greater": 0.0015878407724799566,
       "significant_uncorrected": true,
-      "bh_q_value": 0.004711228741375633,
+      "bh_q_value": 0.004685484322023854,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.0023556143706878166,
+      "bh_q_value_greater": 0.002342742161011927,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.004711228741375633,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0023556143706878166,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 101,
@@ -4456,12 +5003,17 @@
       "uncorrected_p": 0.002518612023937117,
       "p_value_greater": 0.0012593060119685585,
       "significant_uncorrected": true,
-      "bh_q_value": 0.0038203665531630422,
+      "bh_q_value": 0.0037779180359056755,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.0019101832765815211,
+      "bh_q_value_greater": 0.0018889590179528377,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0038203665531630422,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0019101832765815211,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 102,
@@ -4487,7 +5039,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 6.300243477027618e-08,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 1.2600486954055236e-07,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 6.300243477027618e-08,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 103,
@@ -4513,7 +5070,13 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 6.300243477027618e-08,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 1.2600486954055236e-07,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 6.300243477027618e-08,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 104,
@@ -4534,12 +5097,17 @@
       "uncorrected_p": 3.467042831216752e-08,
       "p_value_greater": 1.733521415608376e-08,
       "significant_uncorrected": true,
-      "bh_q_value": 1.2600486954055236e-07,
+      "bh_q_value": 1.2481354192380306e-07,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 6.300243477027618e-08,
+      "bh_q_value_greater": 6.240677096190153e-08,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 1.2600486954055236e-07,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 6.300243477027618e-08,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 105,
@@ -4560,12 +5128,17 @@
       "uncorrected_p": 0.00044093610956851166,
       "p_value_greater": 0.00022046805478425583,
       "significant_uncorrected": true,
-      "bh_q_value": 0.0008503767827392725,
+      "bh_q_value": 0.0008627010839383924,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.00042518839136963625,
+      "bh_q_value_greater": 0.0004313505419691962,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0008503767827392725,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.00042518839136963625,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 106,
@@ -4586,12 +5159,18 @@
       "uncorrected_p": 0.00044093610956851166,
       "p_value_greater": 0.00022046805478425583,
       "significant_uncorrected": true,
-      "bh_q_value": 0.0008503767827392725,
+      "bh_q_value": 0.0008627010839383924,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.00042518839136963625,
+      "bh_q_value_greater": 0.0004313505419691962,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.0008503767827392725,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.00042518839136963625,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 107,
@@ -4612,12 +5191,17 @@
       "uncorrected_p": 0.0005786995871096951,
       "p_value_greater": 0.00028934979355484754,
       "significant_uncorrected": true,
-      "bh_q_value": 0.00105573573324066,
+      "bh_q_value": 0.001062917608976991,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 0.00052786786662033,
+      "bh_q_value_greater": 0.0005314588044884955,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.00105573573324066,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.00052786786662033,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 108,
@@ -4638,12 +5222,17 @@
       "uncorrected_p": 4.503206932045549e-65,
       "p_value_greater": 2.2516034660227747e-65,
       "significant_uncorrected": true,
-      "bh_q_value": 1.736951245217569e-64,
+      "bh_q_value": 1.7621244516699975e-64,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 8.684756226087845e-65,
+      "bh_q_value_greater": 8.810622258349987e-65,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 1.736951245217569e-64,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 8.684756226087845e-65,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 109,
@@ -4664,12 +5253,18 @@
       "uncorrected_p": 4.503206932045549e-65,
       "p_value_greater": 2.2516034660227747e-65,
       "significant_uncorrected": true,
-      "bh_q_value": 1.736951245217569e-64,
+      "bh_q_value": 1.7621244516699975e-64,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 8.684756226087845e-65,
+      "bh_q_value_greater": 8.810622258349987e-65,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 1.736951245217569e-64,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 8.684756226087845e-65,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 110,
@@ -4695,7 +5290,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 1.411517984914778e-64,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 2.823035969829556e-64,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 1.411517984914778e-64,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 111,
@@ -4721,7 +5321,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 2.6318336618696758e-135,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 5.2636673237393515e-135,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 2.6318336618696758e-135,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 112,
@@ -4747,7 +5352,13 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 2.6318336618696758e-135,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 5.2636673237393515e-135,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 2.6318336618696758e-135,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 113,
@@ -4768,12 +5379,17 @@
       "uncorrected_p": 4.259074329354508e-138,
       "p_value_greater": 2.129537164677254e-138,
       "significant_uncorrected": true,
-      "bh_q_value": 2.0534822659387805e-137,
+      "bh_q_value": 2.0174562612731878e-137,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 1.0267411329693902e-137,
+      "bh_q_value_greater": 1.0087281306365939e-137,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 2.0534822659387805e-137,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 1.0267411329693902e-137,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 114,
@@ -4799,7 +5415,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 3.532640446891418e-92,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 7.065280893782837e-92,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 3.532640446891418e-92,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 115,
@@ -4825,7 +5446,13 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 3.532640446891418e-92,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 7.065280893782837e-92,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 3.532640446891418e-92,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 116,
@@ -4846,12 +5473,17 @@
       "uncorrected_p": 1.4105097714675156e-92,
       "p_value_greater": 7.052548857337578e-93,
       "significant_uncorrected": true,
-      "bh_q_value": 6.142542553164987e-92,
+      "bh_q_value": 6.045041877717924e-92,
       "bh_significant": true,
       "bh_verdict": "Significant",
-      "bh_q_value_greater": 3.071271276582494e-92,
+      "bh_q_value_greater": 3.022520938858962e-92,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 6.142542553164987e-92,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 3.071271276582494e-92,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 117,
@@ -4877,7 +5509,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 118,
@@ -4903,7 +5540,13 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 119,
@@ -4929,7 +5572,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 120,
@@ -4955,7 +5603,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 121,
@@ -4981,7 +5634,13 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 122,
@@ -5007,7 +5666,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 123,
@@ -5033,7 +5697,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 124,
@@ -5059,7 +5728,13 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 125,
@@ -5085,7 +5760,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 126,
@@ -5111,7 +5791,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 127,
@@ -5137,7 +5822,13 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 128,
@@ -5163,7 +5854,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 129,
@@ -5189,7 +5885,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 130,
@@ -5215,7 +5916,13 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 131,
@@ -5241,7 +5948,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 132,
@@ -5267,7 +5979,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 133,
@@ -5293,7 +6010,13 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": false,
+      "duplicate_of": "loss",
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     },
     {
       "test_id": 134,
@@ -5319,7 +6042,12 @@
       "bh_verdict": "Significant",
       "bh_q_value_greater": 0.0,
       "bh_significant_greater": true,
-      "bh_verdict_greater": "Significant"
+      "bh_verdict_greater": "Significant",
+      "family_member": true,
+      "bh_q_value_full_family_135": 0.0,
+      "bh_significant_full_family_135": true,
+      "bh_q_value_greater_full_family_135": 0.0,
+      "bh_significant_greater_full_family_135": true
     }
   ],
   "checkpoints": [
@@ -5355,7 +6083,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -5373,7 +6102,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -5391,7 +6121,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -5427,7 +6158,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -5445,7 +6177,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -5463,7 +6196,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -5499,7 +6233,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -5517,7 +6252,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -5535,7 +6271,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -5571,7 +6308,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.006088764919748172,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -5589,7 +6327,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.006088764919748172,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -5602,12 +6341,13 @@
           "uncorrected_p": 0.0064744097892475445,
           "p_value_greater": 0.0032372048946237722,
           "significant_uncorrected": true,
-          "bh_q_value": 0.009298354484557644,
+          "bh_q_value": 0.009249156841782206,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.004649177242278822,
+          "bh_q_value_greater": 0.004624578420891103,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -5643,7 +6383,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 1.6805158512670205e-07,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -5661,7 +6402,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 1.6805158512670205e-07,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -5674,12 +6416,13 @@
           "uncorrected_p": 8.891072467290024e-08,
           "p_value_greater": 4.445536233645012e-08,
           "significant_uncorrected": true,
-          "bh_q_value": 3.0007369577103834e-07,
+          "bh_q_value": 2.9636908224300084e-07,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 1.5003684788551917e-07,
+          "bh_q_value_greater": 1.4818454112150042e-07,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -5710,12 +6453,13 @@
           "uncorrected_p": 0.000986452988333459,
           "p_value_greater": 0.0004932264941667295,
           "significant_uncorrected": true,
-          "bh_q_value": 0.0016044717280122526,
+          "bh_q_value": 0.0016399280363240526,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.0008022358640061263,
+          "bh_q_value_greater": 0.0008199640181620263,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -5728,12 +6472,13 @@
           "uncorrected_p": 0.000986452988333459,
           "p_value_greater": 0.0004932264941667295,
           "significant_uncorrected": true,
-          "bh_q_value": 0.0016044717280122526,
+          "bh_q_value": 0.0016399280363240526,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.0008022358640061263,
+          "bh_q_value_greater": 0.0008199640181620263,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -5751,7 +6496,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0012854148169972688,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -5787,7 +6533,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.007246005596976431,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -5805,7 +6552,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.007246005596976431,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -5818,12 +6566,13 @@
           "uncorrected_p": 0.010784756533382027,
           "p_value_greater": 0.005392378266691014,
           "significant_uncorrected": true,
-          "bh_q_value": 0.014135360504918192,
+          "bh_q_value": 0.014067073739193948,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.007067680252459096,
+          "bh_q_value_greater": 0.007033536869596974,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -5859,7 +6608,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 1.4892688300730554e-06,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -5877,7 +6627,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 1.4892688300730554e-06,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -5890,12 +6641,13 @@
           "uncorrected_p": 9.034526569143393e-07,
           "p_value_greater": 4.517263284571696e-07,
           "significant_uncorrected": true,
-          "bh_q_value": 2.651437145292083e-06,
+          "bh_q_value": 2.622927068460985e-06,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 1.3257185726460414e-06,
+          "bh_q_value_greater": 1.3114635342304924e-06,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -5926,12 +6678,13 @@
           "uncorrected_p": 0.0007770821075894815,
           "p_value_greater": 0.00038854105379474075,
           "significant_uncorrected": true,
-          "bh_q_value": 0.0013279251205643037,
+          "bh_q_value": 0.0013449498015971795,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.0006639625602821519,
+          "bh_q_value_greater": 0.0006724749007985897,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -5944,12 +6697,13 @@
           "uncorrected_p": 0.0007770821075894815,
           "p_value_greater": 0.00038854105379474075,
           "significant_uncorrected": true,
-          "bh_q_value": 0.0013279251205643037,
+          "bh_q_value": 0.0013449498015971795,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.0006639625602821519,
+          "bh_q_value_greater": 0.0006724749007985897,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -5962,12 +6716,13 @@
           "uncorrected_p": 0.001432885864097948,
           "p_value_greater": 0.000716442932048974,
           "significant_uncorrected": true,
-          "bh_q_value": 0.00226486743650354,
+          "bh_q_value": 0.0022781122753135026,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.00113243371825177,
+          "bh_q_value_greater": 0.0011390561376567513,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -5998,12 +6753,13 @@
           "uncorrected_p": 0.0258575074053159,
           "p_value_greater": 0.01292875370265795,
           "significant_uncorrected": true,
-          "bh_q_value": 0.03262395794128642,
+          "bh_q_value": 0.032777122063076494,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.01631197897064321,
+          "bh_q_value_greater": 0.016388561031538247,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -6016,12 +6772,13 @@
           "uncorrected_p": 0.0258575074053159,
           "p_value_greater": 0.01292875370265795,
           "significant_uncorrected": true,
-          "bh_q_value": 0.03262395794128642,
+          "bh_q_value": 0.032777122063076494,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.01631197897064321,
+          "bh_q_value_greater": 0.016388561031538247,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -6039,7 +6796,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.016679977171839108,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -6070,12 +6828,13 @@
           "uncorrected_p": 3.2258887415888755e-06,
           "p_value_greater": 1.6129443707944378e-06,
           "significant_uncorrected": true,
-          "bh_q_value": 8.37490346374035e-06,
+          "bh_q_value": 8.539117257147023e-06,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 4.187451731870175e-06,
+          "bh_q_value_greater": 4.269558628573512e-06,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -6088,12 +6847,13 @@
           "uncorrected_p": 3.2258887415888755e-06,
           "p_value_greater": 1.6129443707944378e-06,
           "significant_uncorrected": true,
-          "bh_q_value": 8.37490346374035e-06,
+          "bh_q_value": 8.539117257147023e-06,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 4.187451731870175e-06,
+          "bh_q_value_greater": 4.269558628573512e-06,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -6111,7 +6871,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 4.907495922985665e-06,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -6142,12 +6903,13 @@
           "uncorrected_p": 0.000627195430963232,
           "p_value_greater": 0.000313597715481616,
           "significant_uncorrected": true,
-          "bh_q_value": 0.0011105569912769413,
+          "bh_q_value": 0.0011178155337035881,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.0005552784956384707,
+          "bh_q_value_greater": 0.0005589077668517941,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -6160,12 +6922,13 @@
           "uncorrected_p": 0.000627195430963232,
           "p_value_greater": 0.000313597715481616,
           "significant_uncorrected": true,
-          "bh_q_value": 0.0011105569912769413,
+          "bh_q_value": 0.0011178155337035881,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.0005552784956384707,
+          "bh_q_value_greater": 0.0005589077668517941,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -6178,12 +6941,13 @@
           "uncorrected_p": 0.0010021782444202543,
           "p_value_greater": 0.0005010891222101271,
           "significant_uncorrected": true,
-          "bh_q_value": 0.00161064360710398,
+          "bh_q_value": 0.0016399280363240526,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.00080532180355199,
+          "bh_q_value_greater": 0.0008199640181620263,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -6214,12 +6978,13 @@
           "uncorrected_p": 0.03183398051012542,
           "p_value_greater": 0.01591699025506271,
           "significant_uncorrected": true,
-          "bh_q_value": 0.03906897608060847,
+          "bh_q_value": 0.03924737323166148,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.019534488040304235,
+          "bh_q_value_greater": 0.01962368661583074,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -6232,12 +6997,13 @@
           "uncorrected_p": 0.03183398051012542,
           "p_value_greater": 0.01591699025506271,
           "significant_uncorrected": true,
-          "bh_q_value": 0.03906897608060847,
+          "bh_q_value": 0.03924737323166148,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.019534488040304235,
+          "bh_q_value_greater": 0.01962368661583074,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -6255,7 +7021,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.020990047837055374,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -6286,12 +7053,13 @@
           "uncorrected_p": 2.9310997616105177e-06,
           "p_value_greater": 1.4655498808052588e-06,
           "significant_uncorrected": true,
-          "bh_q_value": 7.913969356348398e-06,
+          "bh_q_value": 7.993908440755957e-06,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 3.956984678174199e-06,
+          "bh_q_value_greater": 3.996954220377979e-06,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -6304,12 +7072,13 @@
           "uncorrected_p": 2.9310997616105177e-06,
           "p_value_greater": 1.4655498808052588e-06,
           "significant_uncorrected": true,
-          "bh_q_value": 7.913969356348398e-06,
+          "bh_q_value": 7.993908440755957e-06,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 3.956984678174199e-06,
+          "bh_q_value_greater": 3.996954220377979e-06,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -6322,12 +7091,13 @@
           "uncorrected_p": 3.5249427191817567e-06,
           "p_value_greater": 1.7624713595908784e-06,
           "significant_uncorrected": true,
-          "bh_q_value": 8.978627680934663e-06,
+          "bh_q_value": 9.064138420753089e-06,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 4.4893138404673315e-06,
+          "bh_q_value_greater": 4.532069210376544e-06,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -6358,12 +7128,13 @@
           "uncorrected_p": 0.00043487991021903187,
           "p_value_greater": 0.00021743995510951593,
           "significant_uncorrected": true,
-          "bh_q_value": 0.0008503767827392725,
+          "bh_q_value": 0.0008627010839383924,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.00042518839136963625,
+          "bh_q_value_greater": 0.0004313505419691962,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -6376,12 +7147,13 @@
           "uncorrected_p": 0.00043487991021903187,
           "p_value_greater": 0.00021743995510951593,
           "significant_uncorrected": true,
-          "bh_q_value": 0.0008503767827392725,
+          "bh_q_value": 0.0008627010839383924,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.00042518839136963625,
+          "bh_q_value_greater": 0.0004313505419691962,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -6394,12 +7166,13 @@
           "uncorrected_p": 0.0006334288024320333,
           "p_value_greater": 0.00031671440121601663,
           "significant_uncorrected": true,
-          "bh_q_value": 0.0011105569912769413,
+          "bh_q_value": 0.0011178155337035881,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.0005552784956384707,
+          "bh_q_value_greater": 0.0005589077668517941,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -6435,7 +7208,8 @@
           "bh_verdict": "Not Significant",
           "bh_q_value_greater": 0.034104144426072534,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -6453,7 +7227,8 @@
           "bh_verdict": "Not Significant",
           "bh_q_value_greater": 0.034104144426072534,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -6466,12 +7241,13 @@
           "uncorrected_p": 0.060110149394186456,
           "p_value_greater": 0.030055074697093228,
           "significant_uncorrected": false,
-          "bh_q_value": 0.06877008617131501,
+          "bh_q_value": 0.06847991703135166,
           "bh_significant": false,
           "bh_verdict": "Not Significant",
-          "bh_q_value_greater": 0.034385043085657506,
+          "bh_q_value_greater": 0.03423995851567583,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -6507,7 +7283,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 5.13388778615582e-06,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -6525,7 +7302,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 5.13388778615582e-06,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -6543,7 +7321,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 5.13388778615582e-06,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -6574,12 +7353,13 @@
           "uncorrected_p": 0.0009544585446465478,
           "p_value_greater": 0.0004772292723232739,
           "significant_uncorrected": true,
-          "bh_q_value": 0.0015907642410775797,
+          "bh_q_value": 0.001620778660720553,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.0007953821205387899,
+          "bh_q_value_greater": 0.0008103893303602765,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -6592,12 +7372,13 @@
           "uncorrected_p": 0.0009544585446465478,
           "p_value_greater": 0.0004772292723232739,
           "significant_uncorrected": true,
-          "bh_q_value": 0.0015907642410775797,
+          "bh_q_value": 0.001620778660720553,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.0007953821205387899,
+          "bh_q_value_greater": 0.0008103893303602765,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -6610,12 +7391,13 @@
           "uncorrected_p": 0.001442804441031885,
           "p_value_greater": 0.0007214022205159425,
           "significant_uncorrected": true,
-          "bh_q_value": 0.00226486743650354,
+          "bh_q_value": 0.0022781122753135026,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.00113243371825177,
+          "bh_q_value_greater": 0.0011390561376567513,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -6651,7 +7433,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.006088764919748172,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -6669,7 +7452,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.006088764919748172,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -6682,12 +7466,13 @@
           "uncorrected_p": 0.008611809482330446,
           "p_value_greater": 0.004305904741165223,
           "significant_uncorrected": true,
-          "bh_q_value": 0.012177529839496343,
+          "bh_q_value": 0.01211035708452719,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.006088764919748172,
+          "bh_q_value_greater": 0.006055178542263595,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -6723,7 +7508,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 5.13388778615582e-06,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -6741,7 +7527,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 5.13388778615582e-06,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -6759,7 +7546,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 5.13388778615582e-06,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -6795,7 +7583,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 4.199307078475761e-05,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -6813,7 +7602,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 4.199307078475761e-05,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -6826,12 +7616,13 @@
           "uncorrected_p": 3.4409894460065316e-05,
           "p_value_greater": 1.7204947230032658e-05,
           "significant_uncorrected": true,
-          "bh_q_value": 7.258337112670027e-05,
+          "bh_q_value": 7.202070933502044e-05,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 3.629168556335014e-05,
+          "bh_q_value_greater": 3.601035466751022e-05,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -6867,7 +7658,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0027110961395006763,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -6885,7 +7677,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0027110961395006763,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -6898,12 +7691,13 @@
           "uncorrected_p": 0.002232880186781831,
           "p_value_greater": 0.0011164400933909155,
           "significant_uncorrected": true,
-          "bh_q_value": 0.0034254411956312182,
+          "bh_q_value": 0.003406088420514657,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.0017127205978156091,
+          "bh_q_value_greater": 0.0017030442102573286,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -6939,7 +7733,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 6.603316472979371e-07,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -6957,7 +7752,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 6.603316472979371e-07,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -6970,12 +7766,13 @@
           "uncorrected_p": 3.742614434744604e-07,
           "p_value_greater": 1.871307217372302e-07,
           "significant_uncorrected": true,
-          "bh_q_value": 1.1750068574198174e-06,
+          "bh_q_value": 1.1615010314724632e-06,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 5.875034287099087e-07,
+          "bh_q_value_greater": 5.807505157362316e-07,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -7011,7 +7808,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 2.4068856885393984e-05,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -7029,7 +7827,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 2.4068856885393984e-05,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -7042,12 +7841,13 @@
           "uncorrected_p": 2.040709695174951e-05,
           "p_value_greater": 1.0203548475874754e-05,
           "significant_uncorrected": true,
-          "bh_q_value": 4.516324735223252e-05,
+          "bh_q_value": 4.479606647945014e-05,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 2.258162367611626e-05,
+          "bh_q_value_greater": 2.239803323972507e-05,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -7078,12 +7878,13 @@
           "uncorrected_p": 0.6919263357804717,
           "p_value_greater": 0.34596316789023585,
           "significant_uncorrected": false,
-          "bh_q_value": 0.7130538574836922,
+          "bh_q_value": 0.715785864600488,
           "bh_significant": false,
           "bh_verdict": "Not Significant",
-          "bh_q_value_greater": 0.36775612334788854,
+          "bh_q_value_greater": 0.3706748227395384,
           "bh_significant_greater": false,
-          "bh_verdict_greater": "Not Significant"
+          "bh_verdict_greater": "Not Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -7096,12 +7897,13 @@
           "uncorrected_p": 0.6919263357804717,
           "p_value_greater": 0.34596316789023585,
           "significant_uncorrected": false,
-          "bh_q_value": 0.7130538574836922,
+          "bh_q_value": 0.715785864600488,
           "bh_significant": false,
           "bh_verdict": "Not Significant",
-          "bh_q_value_greater": 0.36775612334788854,
+          "bh_q_value_greater": 0.3706748227395384,
           "bh_significant_greater": false,
-          "bh_verdict_greater": "Not Significant"
+          "bh_verdict_greater": "Not Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -7114,12 +7916,13 @@
           "uncorrected_p": 0.879415927424173,
           "p_value_greater": 0.4397079637120865,
           "significant_uncorrected": false,
-          "bh_q_value": 0.8859787328527114,
+          "bh_q_value": 0.879415927424173,
           "bh_significant": false,
           "bh_verdict": "Not Significant",
           "bh_q_value_greater": 0.4601594969079975,
           "bh_significant_greater": false,
-          "bh_verdict_greater": "Not Significant"
+          "bh_verdict_greater": "Not Significant",
+          "family_member": true
         }
       }
     },
@@ -7155,7 +7958,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.006456220126987088,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -7173,7 +7977,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.006456220126987088,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -7186,12 +7991,13 @@
           "uncorrected_p": 0.009091124211766647,
           "p_value_greater": 0.004545562105883323,
           "significant_uncorrected": true,
-          "bh_q_value": 0.012273017685884974,
+          "bh_q_value": 0.01221195789640296,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.006136508842942487,
+          "bh_q_value_greater": 0.00610597894820148,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -7227,7 +8033,8 @@
           "bh_verdict": "Not Significant",
           "bh_q_value_greater": 0.050598274845674134,
           "bh_significant_greater": false,
-          "bh_verdict_greater": "Not Significant"
+          "bh_verdict_greater": "Not Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -7245,7 +8052,8 @@
           "bh_verdict": "Not Significant",
           "bh_q_value_greater": 0.050598274845674134,
           "bh_significant_greater": false,
-          "bh_verdict_greater": "Not Significant"
+          "bh_verdict_greater": "Not Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -7258,12 +8066,13 @@
           "uncorrected_p": 0.04099136730481219,
           "p_value_greater": 0.020495683652406095,
           "significant_uncorrected": true,
-          "bh_q_value": 0.04940923737633612,
+          "bh_q_value": 0.049189640765774624,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.02470461868816806,
+          "bh_q_value_greater": 0.024594820382887312,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -7297,9 +8106,10 @@
           "bh_q_value": 0.42984698892231704,
           "bh_significant": false,
           "bh_verdict": "Not Significant",
-          "bh_q_value_greater": 0.21664288241684782,
+          "bh_q_value_greater": 0.21751293415346162,
           "bh_significant_greater": false,
-          "bh_verdict_greater": "Not Significant"
+          "bh_verdict_greater": "Not Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -7312,12 +8122,13 @@
           "uncorrected_p": 0.1742049063439034,
           "p_value_greater": 0.0871024531719517,
           "significant_uncorrected": false,
-          "bh_q_value": 0.18965856739054,
+          "bh_q_value": 0.42984698892231704,
           "bh_significant": false,
           "bh_verdict": "Not Significant",
-          "bh_q_value_greater": 0.09482928369527,
+          "bh_q_value_greater": 0.21751293415346162,
           "bh_significant_greater": false,
-          "bh_verdict_greater": "Not Significant"
+          "bh_verdict_greater": "Not Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -7333,9 +8144,10 @@
           "bh_q_value": 0.8264804847918601,
           "bh_significant": false,
           "bh_verdict": "Not Significant",
-          "bh_q_value_greater": 0.4261539999708029,
+          "bh_q_value_greater": 0.4278251921275511,
           "bh_significant_greater": false,
-          "bh_verdict_greater": "Not Significant"
+          "bh_verdict_greater": "Not Significant",
+          "family_member": true
         }
       }
     },
@@ -7366,12 +8178,13 @@
           "uncorrected_p": 0.5906344144019201,
           "p_value_greater": 0.70468279279904,
           "significant_uncorrected": false,
-          "bh_q_value": 0.6229347339395251,
+          "bh_q_value": 0.6181057825136373,
           "bh_significant": false,
           "bh_verdict": "Not Significant",
-          "bh_q_value_greater": 0.7144588856634797,
+          "bh_q_value_greater": 0.7171347616397475,
           "bh_significant_greater": false,
-          "bh_verdict_greater": "Not Significant"
+          "bh_verdict_greater": "Not Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -7384,12 +8197,13 @@
           "uncorrected_p": 0.6448952594673603,
           "p_value_greater": 0.6775523702663199,
           "significant_uncorrected": false,
-          "bh_q_value": 0.6748903878146794,
+          "bh_q_value": 0.6181057825136373,
           "bh_significant": false,
           "bh_verdict": "Not Significant",
-          "bh_q_value_greater": 0.6929512877723726,
+          "bh_q_value_greater": 0.7171347616397475,
           "bh_significant_greater": false,
-          "bh_verdict_greater": "Not Significant"
+          "bh_verdict_greater": "Not Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -7402,12 +8216,13 @@
           "uncorrected_p": 0.8183921751989914,
           "p_value_greater": 0.5908039124005042,
           "significant_uncorrected": false,
-          "bh_q_value": 0.8306988244501041,
+          "bh_q_value": 0.8275875928978565,
           "bh_significant": false,
           "bh_verdict": "Not Significant",
-          "bh_q_value_greater": 0.6088437265196036,
+          "bh_q_value_greater": 0.61117646110397,
           "bh_significant_greater": false,
-          "bh_verdict_greater": "Not Significant"
+          "bh_verdict_greater": "Not Significant",
+          "family_member": true
         }
       }
     },
@@ -7438,12 +8253,13 @@
           "uncorrected_p": 0.5816668047569438,
           "p_value_greater": 0.7091665976215281,
           "significant_uncorrected": false,
-          "bh_q_value": 0.6183072334030505,
+          "bh_q_value": 0.6158824991544111,
           "bh_significant": false,
           "bh_verdict": "Not Significant",
-          "bh_q_value_greater": 0.7144588856634797,
+          "bh_q_value_greater": 0.7171347616397475,
           "bh_significant_greater": false,
-          "bh_verdict_greater": "Not Significant"
+          "bh_verdict_greater": "Not Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -7456,12 +8272,13 @@
           "uncorrected_p": 0.9168771866116747,
           "p_value_greater": 0.45843859330583736,
           "significant_uncorrected": false,
-          "bh_q_value": 0.9168771866116747,
+          "bh_q_value": 0.6158824991544111,
           "bh_significant": false,
           "bh_verdict": "Not Significant",
-          "bh_q_value_greater": 0.47607084689452345,
+          "bh_q_value_greater": 0.7171347616397475,
           "bh_significant_greater": false,
-          "bh_verdict_greater": "Not Significant"
+          "bh_verdict_greater": "Not Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -7474,12 +8291,13 @@
           "uncorrected_p": 0.30338782344802406,
           "p_value_greater": 0.848306088275988,
           "significant_uncorrected": false,
-          "bh_q_value": 0.327658849323866,
+          "bh_q_value": 0.3289747483171345,
           "bh_significant": false,
           "bh_verdict": "Not Significant",
           "bh_q_value_greater": 0.848306088275988,
           "bh_significant_greater": false,
-          "bh_verdict_greater": "Not Significant"
+          "bh_verdict_greater": "Not Significant",
+          "family_member": true
         }
       }
     },
@@ -7510,12 +8328,13 @@
           "uncorrected_p": 0.04580978255710767,
           "p_value_greater": 0.022904891278553836,
           "significant_uncorrected": true,
-          "bh_q_value": 0.05377670126269162,
+          "bh_q_value": 0.05354390169012585,
           "bh_significant": false,
           "bh_verdict": "Not Significant",
-          "bh_q_value_greater": 0.02688835063134581,
+          "bh_q_value_greater": 0.026771950845062925,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -7528,12 +8347,13 @@
           "uncorrected_p": 0.04580978255710767,
           "p_value_greater": 0.022904891278553836,
           "significant_uncorrected": true,
-          "bh_q_value": 0.05377670126269162,
+          "bh_q_value": 0.05354390169012585,
           "bh_significant": false,
           "bh_verdict": "Not Significant",
-          "bh_q_value_greater": 0.02688835063134581,
+          "bh_q_value_greater": 0.026771950845062925,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -7546,12 +8366,13 @@
           "uncorrected_p": 0.044808695343764374,
           "p_value_greater": 0.022404347671882187,
           "significant_uncorrected": true,
-          "bh_q_value": 0.053532512136355674,
+          "bh_q_value": 0.05306292869656307,
           "bh_significant": false,
           "bh_verdict": "Not Significant",
-          "bh_q_value_greater": 0.026766256068177837,
+          "bh_q_value_greater": 0.026531464348281537,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -7582,12 +8403,13 @@
           "uncorrected_p": 0.0004973816831383611,
           "p_value_greater": 0.00024869084156918053,
           "significant_uncorrected": true,
-          "bh_q_value": 0.000932590655884427,
+          "bh_q_value": 0.0009524330102649468,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.0004662953279422135,
+          "bh_q_value_greater": 0.0004762165051324734,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -7600,12 +8422,13 @@
           "uncorrected_p": 0.0004973752489015328,
           "p_value_greater": 0.0002486876244507664,
           "significant_uncorrected": true,
-          "bh_q_value": 0.000932590655884427,
+          "bh_q_value": 0.0009524330102649468,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.0004662953279422135,
+          "bh_q_value_greater": 0.0004762165051324734,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -7618,12 +8441,13 @@
           "uncorrected_p": 0.000553429274025236,
           "p_value_greater": 0.000276714637012618,
           "significant_uncorrected": true,
-          "bh_q_value": 0.001023465095800094,
+          "bh_q_value": 0.0010376798887973175,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.000511732547900047,
+          "bh_q_value_greater": 0.0005188399443986588,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -7654,12 +8478,13 @@
           "uncorrected_p": 0.0950315238230403,
           "p_value_greater": 0.04751576191152015,
           "significant_uncorrected": false,
-          "bh_q_value": 0.10515783373861434,
+          "bh_q_value": 0.10559058202560033,
           "bh_significant": false,
           "bh_verdict": "Not Significant",
-          "bh_q_value_greater": 0.05257891686930717,
+          "bh_q_value_greater": 0.052795291012800165,
           "bh_significant_greater": false,
-          "bh_verdict_greater": "Not Significant"
+          "bh_verdict_greater": "Not Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -7672,12 +8497,13 @@
           "uncorrected_p": 0.09503152382304407,
           "p_value_greater": 0.047515761911522035,
           "significant_uncorrected": false,
-          "bh_q_value": 0.10515783373861434,
+          "bh_q_value": 0.10559058202560033,
           "bh_significant": false,
           "bh_verdict": "Not Significant",
-          "bh_q_value_greater": 0.05257891686930717,
+          "bh_q_value_greater": 0.052795291012800165,
           "bh_significant_greater": false,
-          "bh_verdict_greater": "Not Significant"
+          "bh_verdict_greater": "Not Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -7695,7 +8521,8 @@
           "bh_verdict": "Not Significant",
           "bh_q_value_greater": 0.06685406260451374,
           "bh_significant_greater": false,
-          "bh_verdict_greater": "Not Significant"
+          "bh_verdict_greater": "Not Significant",
+          "family_member": true
         }
       }
     },
@@ -7726,12 +8553,13 @@
           "uncorrected_p": 0.0031757171515939455,
           "p_value_greater": 0.0015878585757969728,
           "significant_uncorrected": true,
-          "bh_q_value": 0.004711228741375633,
+          "bh_q_value": 0.004685484322023854,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.0023556143706878166,
+          "bh_q_value_greater": 0.002342742161011927,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -7744,12 +8572,13 @@
           "uncorrected_p": 0.003175681544959913,
           "p_value_greater": 0.0015878407724799566,
           "significant_uncorrected": true,
-          "bh_q_value": 0.004711228741375633,
+          "bh_q_value": 0.004685484322023854,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.0023556143706878166,
+          "bh_q_value_greater": 0.002342742161011927,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -7762,12 +8591,13 @@
           "uncorrected_p": 0.002518612023937117,
           "p_value_greater": 0.0012593060119685585,
           "significant_uncorrected": true,
-          "bh_q_value": 0.0038203665531630422,
+          "bh_q_value": 0.0037779180359056755,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.0019101832765815211,
+          "bh_q_value_greater": 0.0018889590179528377,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -7803,7 +8633,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 6.300243477027618e-08,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -7821,7 +8652,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 6.300243477027618e-08,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -7834,12 +8666,13 @@
           "uncorrected_p": 3.467042831216752e-08,
           "p_value_greater": 1.733521415608376e-08,
           "significant_uncorrected": true,
-          "bh_q_value": 1.2600486954055236e-07,
+          "bh_q_value": 1.2481354192380306e-07,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 6.300243477027618e-08,
+          "bh_q_value_greater": 6.240677096190153e-08,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -7870,12 +8703,13 @@
           "uncorrected_p": 0.00044093610956851166,
           "p_value_greater": 0.00022046805478425583,
           "significant_uncorrected": true,
-          "bh_q_value": 0.0008503767827392725,
+          "bh_q_value": 0.0008627010839383924,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.00042518839136963625,
+          "bh_q_value_greater": 0.0004313505419691962,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -7888,12 +8722,13 @@
           "uncorrected_p": 0.00044093610956851166,
           "p_value_greater": 0.00022046805478425583,
           "significant_uncorrected": true,
-          "bh_q_value": 0.0008503767827392725,
+          "bh_q_value": 0.0008627010839383924,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.00042518839136963625,
+          "bh_q_value_greater": 0.0004313505419691962,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -7906,12 +8741,13 @@
           "uncorrected_p": 0.0005786995871096951,
           "p_value_greater": 0.00028934979355484754,
           "significant_uncorrected": true,
-          "bh_q_value": 0.00105573573324066,
+          "bh_q_value": 0.001062917608976991,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 0.00052786786662033,
+          "bh_q_value_greater": 0.0005314588044884955,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -7942,12 +8778,13 @@
           "uncorrected_p": 4.503206932045549e-65,
           "p_value_greater": 2.2516034660227747e-65,
           "significant_uncorrected": true,
-          "bh_q_value": 1.736951245217569e-64,
+          "bh_q_value": 1.7621244516699975e-64,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 8.684756226087845e-65,
+          "bh_q_value_greater": 8.810622258349987e-65,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -7960,12 +8797,13 @@
           "uncorrected_p": 4.503206932045549e-65,
           "p_value_greater": 2.2516034660227747e-65,
           "significant_uncorrected": true,
-          "bh_q_value": 1.736951245217569e-64,
+          "bh_q_value": 1.7621244516699975e-64,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 8.684756226087845e-65,
+          "bh_q_value_greater": 8.810622258349987e-65,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -7983,7 +8821,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 1.411517984914778e-64,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -8019,7 +8858,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 2.6318336618696758e-135,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -8037,7 +8877,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 2.6318336618696758e-135,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -8050,12 +8891,13 @@
           "uncorrected_p": 4.259074329354508e-138,
           "p_value_greater": 2.129537164677254e-138,
           "significant_uncorrected": true,
-          "bh_q_value": 2.0534822659387805e-137,
+          "bh_q_value": 2.0174562612731878e-137,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 1.0267411329693902e-137,
+          "bh_q_value_greater": 1.0087281306365939e-137,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -8091,7 +8933,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 3.532640446891418e-92,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -8109,7 +8952,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 3.532640446891418e-92,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -8122,12 +8966,13 @@
           "uncorrected_p": 1.4105097714675156e-92,
           "p_value_greater": 7.052548857337578e-93,
           "significant_uncorrected": true,
-          "bh_q_value": 6.142542553164987e-92,
+          "bh_q_value": 6.045041877717924e-92,
           "bh_significant": true,
           "bh_verdict": "Significant",
-          "bh_q_value_greater": 3.071271276582494e-92,
+          "bh_q_value_greater": 3.022520938858962e-92,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -8163,7 +9008,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -8181,7 +9027,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -8199,7 +9046,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -8235,7 +9083,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -8253,7 +9102,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -8271,7 +9121,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -8307,7 +9158,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -8325,7 +9177,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -8343,7 +9196,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -8379,7 +9233,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -8397,7 +9252,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -8415,7 +9271,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -8451,7 +9308,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -8469,7 +9327,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -8487,7 +9346,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     },
@@ -8523,7 +9383,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         },
         "confidence": {
           "signal": "confidence",
@@ -8541,7 +9402,8 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": false
         },
         "mentr": {
           "signal": "mentr",
@@ -8559,9 +9421,18 @@
           "bh_verdict": "Significant",
           "bh_q_value_greater": 0.0,
           "bh_significant_greater": true,
-          "bh_verdict_greater": "Significant"
+          "bh_verdict_greater": "Significant",
+          "family_member": true
         }
       }
     }
-  ]
+  ],
+  "summary_full_family_135": {
+    "family": "legacy full family (135 tests, includes duplicate confidence tests); reference only",
+    "n_uncorrected_significant_two_sided": 115,
+    "n_bh_significant_two_sided": 112,
+    "n_uncorrected_significant_greater": 122,
+    "n_bh_significant_greater": 118,
+    "n_per_test_verdict_changes_vs_90_family": 0
+  }
 }
