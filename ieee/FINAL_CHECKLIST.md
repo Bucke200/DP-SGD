@@ -48,6 +48,6 @@
 
 ## Before making the package public
 
-1. Author block (department, organization, city, country, email) and the definitive author list.
+1. ~~Author list~~ **Confirmed: single author, Srinjay Panja** (PAPER.md byline fixed). Still needed: department/organization/city/country (or an "Independent Researcher" designation) and the contact email for the \thanks{...} block.
 2. Sign-off on the AI-use disclosure wording (currently in the Acknowledgment).
 3. Confirm the preprint route (GitHub release and/or arXiv/TechRxiv). **Nothing has been pushed or posted yet.**

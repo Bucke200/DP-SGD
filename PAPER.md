@@ -4,7 +4,7 @@
 > [`ieee/`](ieee/) (source: [`ieee/main.tex`](ieee/main.tex), compiled: [`ieee/main.pdf`](ieee/main.pdf)).
 > Where formatting differs, the IEEE version is authoritative.
 
-**Authors**: Srinjay Panja et al.
+**Author**: Srinjay Panja
 **Code & Data Repository**: `https://github.com/Bucke200/DP-SGD` (PyTorch + Opacus)  
 **Primary Artifacts**: 45 Evaluated Checkpoints across MNIST & Subsampled CIFAR-10 (Seeds 42, 43, 44)
 
