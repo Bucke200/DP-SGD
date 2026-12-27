@@ -1,0 +1,1351 @@
+{
+  "config": {
+    "dataset": "cifar10",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "noise_multipliers": [
+      0.3,
+      1.1
+    ],
+    "large_clip_norms": [
+      5.0,
+      10.0,
+      50.0
+    ],
+    "noop_clip_norm": 1000000000.0,
+    "epochs": 50,
+    "batch_size": 64,
+    "learning_rate": 0.05,
+    "delta": 1e-05,
+    "accountant": "prv (Opacus PrivacyEngine default)",
+    "note": "Matched-sampling unclipped baseline (Poisson sampling, no-op clipping at C=1e9, zero noise) and DP-SGD noise at relaxed clipping bounds. Original 45 checkpoints untouched."
+  },
+  "results": [
+    {
+      "dataset": "cifar10",
+      "model_type": "poisson-baseline",
+      "config_key": "poisson_unclipped",
+      "config_label": "Poisson unclipped (no DP)",
+      "noise_multiplier": 0.0,
+      "max_grad_norm": 1000000000.0,
+      "clip_norm": null,
+      "unclipped": true,
+      "epsilon": null,
+      "epsilon_note": "no finite epsilon (noise_multiplier=0): OverflowError",
+      "delta": null,
+      "epochs": 50,
+      "batch_size": 64,
+      "learning_rate": 0.05,
+      "seed": 42,
+      "test_accuracy": 51.05,
+      "test_loss": 4.6311,
+      "train_accuracy": 100.0,
+      "train_loss": 0.0001,
+      "generalization_gap": 0.4895,
+      "training_time_sec": 139.51,
+      "sample_rate": 0.01282051282051282,
+      "steps_per_epoch": 78,
+      "expected_batch_size": 64,
+      "total_optimizer_steps": 3900,
+      "skipped_empty_batches": 0,
+      "accountant_history": [
+        [
+          0.0,
+          0.01282051282051282,
+          3900
+        ]
+      ],
+      "batch_size_stats": {
+        "mean": 64.04897435897436,
+        "std": 8.12008661532426,
+        "min": 37,
+        "max": 93,
+        "n_batches": 3900
+      },
+      "clipping_diagnostics": {
+        "epoch_1": {
+          "mean_norm": 2.580879441310682,
+          "median_norm": 1.8840277194976807,
+          "p95_norm": 6.323445796966553,
+          "clipped_fraction": 0.0,
+          "max_grad_norm": 1000000000.0,
+          "total_samples": 5001
+        },
+        "epoch_50": {
+          "mean_norm": 0.03060557901267638,
+          "median_norm": 0.0016966091352514923,
+          "p95_norm": 0.15122407004237173,
+          "clipped_fraction": 0.0,
+          "max_grad_norm": 1000000000.0,
+          "total_samples": 4958
+        }
+      },
+      "accountant": "prv (Opacus PrivacyEngine default)",
+      "checkpoint": "experiments/cifar10/checkpoints\\poisson_unclipped_seed42.pt",
+      "checkpoint_path": "experiments/cifar10/checkpoints\\poisson_unclipped_seed42.pt"
+    },
+    {
+      "dataset": "cifar10",
+      "model_type": "poisson-baseline",
+      "config_key": "poisson_unclipped",
+      "config_label": "Poisson unclipped (no DP)",
+      "noise_multiplier": 0.0,
+      "max_grad_norm": 1000000000.0,
+      "clip_norm": null,
+      "unclipped": true,
+      "epsilon": null,
+      "epsilon_note": "no finite epsilon (noise_multiplier=0): OverflowError",
+      "delta": null,
+      "epochs": 50,
+      "batch_size": 64,
+      "learning_rate": 0.05,
+      "seed": 43,
+      "test_accuracy": 49.75,
+      "test_loss": 4.5562,
+      "train_accuracy": 100.0,
+      "train_loss": 0.0002,
+      "generalization_gap": 0.5025,
+      "training_time_sec": 124.75,
+      "sample_rate": 0.01282051282051282,
+      "steps_per_epoch": 78,
+      "expected_batch_size": 64,
+      "total_optimizer_steps": 3900,
+      "skipped_empty_batches": 0,
+      "accountant_history": [
+        [
+          0.0,
+          0.01282051282051282,
+          3900
+        ]
+      ],
+      "batch_size_stats": {
+        "mean": 64.06487179487179,
+        "std": 7.737696394689052,
+        "min": 40,
+        "max": 94,
+        "n_batches": 3900
+      },
+      "clipping_diagnostics": {
+        "epoch_1": {
+          "mean_norm": 1.7696261108396538,
+          "median_norm": 1.6910881996154785,
+          "p95_norm": 2.4636057138442995,
+          "clipped_fraction": 0.0,
+          "max_grad_norm": 1000000000.0,
+          "total_samples": 5020
+        },
+        "epoch_50": {
+          "mean_norm": 0.03881857415459537,
+          "median_norm": 0.0015449910424649715,
+          "p95_norm": 0.21816525086760552,
+          "clipped_fraction": 0.0,
+          "max_grad_norm": 1000000000.0,
+          "total_samples": 5010
+        }
+      },
+      "accountant": "prv (Opacus PrivacyEngine default)",
+      "checkpoint": "experiments/cifar10/checkpoints\\poisson_unclipped_seed43.pt",
+      "checkpoint_path": "experiments/cifar10/checkpoints\\poisson_unclipped_seed43.pt"
+    },
+    {
+      "dataset": "cifar10",
+      "model_type": "poisson-baseline",
+      "config_key": "poisson_unclipped",
+      "config_label": "Poisson unclipped (no DP)",
+      "noise_multiplier": 0.0,
+      "max_grad_norm": 1000000000.0,
+      "clip_norm": null,
+      "unclipped": true,
+      "epsilon": null,
+      "epsilon_note": "no finite epsilon (noise_multiplier=0): OverflowError",
+      "delta": null,
+      "epochs": 50,
+      "batch_size": 64,
+      "learning_rate": 0.05,
+      "seed": 44,
+      "test_accuracy": 51.32,
+      "test_loss": 4.6913,
+      "train_accuracy": 100.0,
+      "train_loss": 0.0001,
+      "generalization_gap": 0.4868,
+      "training_time_sec": 128.13,
+      "sample_rate": 0.01282051282051282,
+      "steps_per_epoch": 78,
+      "expected_batch_size": 64,
+      "total_optimizer_steps": 3900,
+      "skipped_empty_batches": 0,
+      "accountant_history": [
+        [
+          0.0,
+          0.01282051282051282,
+          3900
+        ]
+      ],
+      "batch_size_stats": {
+        "mean": 64.01794871794871,
+        "std": 8.006803894985486,
+        "min": 38,
+        "max": 97,
+        "n_batches": 3900
+      },
+      "clipping_diagnostics": {
+        "epoch_1": {
+          "mean_norm": 2.170452815744452,
+          "median_norm": 1.9692689180374146,
+          "p95_norm": 3.55609622001648,
+          "clipped_fraction": 0.0,
+          "max_grad_norm": 1000000000.0,
+          "total_samples": 4965
+        },
+        "epoch_50": {
+          "mean_norm": 0.03206538904613258,
+          "median_norm": 0.0014530105981975794,
+          "p95_norm": 0.166371151804924,
+          "clipped_fraction": 0.0,
+          "max_grad_norm": 1000000000.0,
+          "total_samples": 4922
+        }
+      },
+      "accountant": "prv (Opacus PrivacyEngine default)",
+      "checkpoint": "experiments/cifar10/checkpoints\\poisson_unclipped_seed44.pt",
+      "checkpoint_path": "experiments/cifar10/checkpoints\\poisson_unclipped_seed44.pt"
+    },
+    {
+      "dataset": "cifar10",
+      "model_type": "dp-sgd",
+      "config_key": "nm_0.30_C_5.00",
+      "config_label": "nm=0.30, C=5.00",
+      "noise_multiplier": 0.3,
+      "max_grad_norm": 5.0,
+      "clip_norm": 5.0,
+      "unclipped": false,
+      "epsilon": 193.497362,
+      "epsilon_note": null,
+      "delta": 1e-05,
+      "epochs": 50,
+      "batch_size": 64,
+      "learning_rate": 0.05,
+      "seed": 42,
+      "test_accuracy": 46.15,
+      "test_loss": 2.4715,
+      "train_accuracy": 59.36,
+      "train_loss": 1.664,
+      "generalization_gap": 0.1321,
+      "training_time_sec": 137.51,
+      "sample_rate": 0.01282051282051282,
+      "steps_per_epoch": 78,
+      "expected_batch_size": 64,
+      "total_optimizer_steps": 3900,
+      "skipped_empty_batches": 0,
+      "accountant_history": [
+        [
+          0.3,
+          0.01282051282051282,
+          3900
+        ]
+      ],
+      "batch_size_stats": {
+        "mean": 64.04897435897436,
+        "std": 8.12008661532426,
+        "min": 37,
+        "max": 93,
+        "n_batches": 3900
+      },
+      "clipping_diagnostics": {
+        "epoch_1": {
+          "mean_norm": 4.077165844821377,
+          "median_norm": 2.409665584564209,
+          "p95_norm": 12.049257278442383,
+          "clipped_fraction": 0.2465506898620276,
+          "max_grad_norm": 5.0,
+          "total_samples": 5001
+        },
+        "epoch_50": {
+          "mean_norm": 96.06563203214462,
+          "median_norm": 70.54935073852539,
+          "p95_norm": 268.4171997070312,
+          "clipped_fraction": 0.7664380798709157,
+          "max_grad_norm": 5.0,
+          "total_samples": 4958
+        }
+      },
+      "accountant": "prv (Opacus PrivacyEngine default)",
+      "checkpoint": "experiments/cifar10/checkpoints\\dp_nm_0.30_C_5.00_seed42.pt",
+      "checkpoint_path": "experiments/cifar10/checkpoints\\dp_nm_0.30_C_5.00_seed42.pt"
+    },
+    {
+      "dataset": "cifar10",
+      "model_type": "dp-sgd",
+      "config_key": "nm_0.30_C_5.00",
+      "config_label": "nm=0.30, C=5.00",
+      "noise_multiplier": 0.3,
+      "max_grad_norm": 5.0,
+      "clip_norm": 5.0,
+      "unclipped": false,
+      "epsilon": 193.497362,
+      "epsilon_note": null,
+      "delta": 1e-05,
+      "epochs": 50,
+      "batch_size": 64,
+      "learning_rate": 0.05,
+      "seed": 43,
+      "test_accuracy": 46.59,
+      "test_loss": 2.3844,
+      "train_accuracy": 58.82,
+      "train_loss": 1.6422,
+      "generalization_gap": 0.1223,
+      "training_time_sec": 126.38,
+      "sample_rate": 0.01282051282051282,
+      "steps_per_epoch": 78,
+      "expected_batch_size": 64,
+      "total_optimizer_steps": 3900,
+      "skipped_empty_batches": 0,
+      "accountant_history": [
+        [
+          0.3,
+          0.01282051282051282,
+          3900
+        ]
+      ],
+      "batch_size_stats": {
+        "mean": 64.06487179487179,
+        "std": 7.737696394689052,
+        "min": 40,
+        "max": 94,
+        "n_batches": 3900
+      },
+      "clipping_diagnostics": {
+        "epoch_1": {
+          "mean_norm": 2.1144411693056266,
+          "median_norm": 1.8968563079833984,
+          "p95_norm": 3.5420919775962836,
+          "clipped_fraction": 0.0025896414342629482,
+          "max_grad_norm": 5.0,
+          "total_samples": 5020
+        },
+        "epoch_50": {
+          "mean_norm": 94.15992357496931,
+          "median_norm": 59.873544692993164,
+          "p95_norm": 269.0076843261719,
+          "clipped_fraction": 0.7499001996007985,
+          "max_grad_norm": 5.0,
+          "total_samples": 5010
+        }
+      },
+      "accountant": "prv (Opacus PrivacyEngine default)",
+      "checkpoint": "experiments/cifar10/checkpoints\\dp_nm_0.30_C_5.00_seed43.pt",
+      "checkpoint_path": "experiments/cifar10/checkpoints\\dp_nm_0.30_C_5.00_seed43.pt"
+    },
+    {
+      "dataset": "cifar10",
+      "model_type": "dp-sgd",
+      "config_key": "nm_0.30_C_5.00",
+      "config_label": "nm=0.30, C=5.00",
+      "noise_multiplier": 0.3,
+      "max_grad_norm": 5.0,
+      "clip_norm": 5.0,
+      "unclipped": false,
+      "epsilon": 193.497362,
+      "epsilon_note": null,
+      "delta": 1e-05,
+      "epochs": 50,
+      "batch_size": 64,
+      "learning_rate": 0.05,
+      "seed": 44,
+      "test_accuracy": 47.28,
+      "test_loss": 2.5574,
+      "train_accuracy": 61.76,
+      "train_loss": 1.554,
+      "generalization_gap": 0.1448,
+      "training_time_sec": 132.32,
+      "sample_rate": 0.01282051282051282,
+      "steps_per_epoch": 78,
+      "expected_batch_size": 64,
+      "total_optimizer_steps": 3900,
+      "skipped_empty_batches": 0,
+      "accountant_history": [
+        [
+          0.3,
+          0.01282051282051282,
+          3900
+        ]
+      ],
+      "batch_size_stats": {
+        "mean": 64.01794871794871,
+        "std": 8.006803894985486,
+        "min": 38,
+        "max": 97,
+        "n_batches": 3900
+      },
+      "clipping_diagnostics": {
+        "epoch_1": {
+          "mean_norm": 2.659408872125132,
+          "median_norm": 2.2734506130218506,
+          "p95_norm": 5.1070962905883786,
+          "clipped_fraction": 0.05236656596173213,
+          "max_grad_norm": 5.0,
+          "total_samples": 4965
+        },
+        "epoch_50": {
+          "mean_norm": 94.27706198368158,
+          "median_norm": 53.38224983215332,
+          "p95_norm": 278.4161102294922,
+          "clipped_fraction": 0.7232832182039821,
+          "max_grad_norm": 5.0,
+          "total_samples": 4922
+        }
+      },
+      "accountant": "prv (Opacus PrivacyEngine default)",
+      "checkpoint": "experiments/cifar10/checkpoints\\dp_nm_0.30_C_5.00_seed44.pt",
+      "checkpoint_path": "experiments/cifar10/checkpoints\\dp_nm_0.30_C_5.00_seed44.pt"
+    },
+    {
+      "dataset": "cifar10",
+      "model_type": "dp-sgd",
+      "config_key": "nm_1.10_C_5.00",
+      "config_label": "nm=1.10, C=5.00",
+      "noise_multiplier": 1.1,
+      "max_grad_norm": 5.0,
+      "clip_norm": 5.0,
+      "unclipped": false,
+      "epsilon": 4.091074,
+      "epsilon_note": null,
+      "delta": 1e-05,
+      "epochs": 50,
+      "batch_size": 64,
+      "learning_rate": 0.05,
+      "seed": 42,
+      "test_accuracy": 18.75,
+      "test_loss": 2.4254,
+      "train_accuracy": 19.4,
+      "train_loss": 2.4166,
+      "generalization_gap": 0.0065,
+      "training_time_sec": 135.89,
+      "sample_rate": 0.01282051282051282,
+      "steps_per_epoch": 78,
+      "expected_batch_size": 64,
+      "total_optimizer_steps": 3900,
+      "skipped_empty_batches": 0,
+      "accountant_history": [
+        [
+          1.1,
+          0.01282051282051282,
+          3900
+        ]
+      ],
+      "batch_size_stats": {
+        "mean": 64.04897435897436,
+        "std": 8.12008661532426,
+        "min": 37,
+        "max": 93,
+        "n_batches": 3900
+      },
+      "clipping_diagnostics": {
+        "epoch_1": {
+          "mean_norm": 11.090072422045704,
+          "median_norm": 8.019906044006348,
+          "p95_norm": 30.130882263183594,
+          "clipped_fraction": 0.6456708658268346,
+          "max_grad_norm": 5.0,
+          "total_samples": 5001
+        },
+        "epoch_50": {
+          "mean_norm": 54.5255499450648,
+          "median_norm": 45.92130470275879,
+          "p95_norm": 115.40810661315918,
+          "clipped_fraction": 0.99959661153691,
+          "max_grad_norm": 5.0,
+          "total_samples": 4958
+        }
+      },
+      "accountant": "prv (Opacus PrivacyEngine default)",
+      "checkpoint": "experiments/cifar10/checkpoints\\dp_nm_1.10_C_5.00_seed42.pt",
+      "checkpoint_path": "experiments/cifar10/checkpoints\\dp_nm_1.10_C_5.00_seed42.pt"
+    },
+    {
+      "dataset": "cifar10",
+      "model_type": "dp-sgd",
+      "config_key": "nm_1.10_C_5.00",
+      "config_label": "nm=1.10, C=5.00",
+      "noise_multiplier": 1.1,
+      "max_grad_norm": 5.0,
+      "clip_norm": 5.0,
+      "unclipped": false,
+      "epsilon": 4.091074,
+      "epsilon_note": null,
+      "delta": 1e-05,
+      "epochs": 50,
+      "batch_size": 64,
+      "learning_rate": 0.05,
+      "seed": 43,
+      "test_accuracy": 16.49,
+      "test_loss": 2.6365,
+      "train_accuracy": 17.46,
+      "train_loss": 2.5713,
+      "generalization_gap": 0.0097,
+      "training_time_sec": 131.06,
+      "sample_rate": 0.01282051282051282,
+      "steps_per_epoch": 78,
+      "expected_batch_size": 64,
+      "total_optimizer_steps": 3900,
+      "skipped_empty_batches": 0,
+      "accountant_history": [
+        [
+          1.1,
+          0.01282051282051282,
+          3900
+        ]
+      ],
+      "batch_size_stats": {
+        "mean": 64.06487179487179,
+        "std": 7.737696394689052,
+        "min": 40,
+        "max": 94,
+        "n_batches": 3900
+      },
+      "clipping_diagnostics": {
+        "epoch_1": {
+          "mean_norm": 7.814093138022252,
+          "median_norm": 6.115139484405518,
+          "p95_norm": 19.785951137542725,
+          "clipped_fraction": 0.5882470119521912,
+          "max_grad_norm": 5.0,
+          "total_samples": 5020
+        },
+        "epoch_50": {
+          "mean_norm": 54.475189059731846,
+          "median_norm": 41.96618461608887,
+          "p95_norm": 138.20660934448244,
+          "clipped_fraction": 0.9916167664670659,
+          "max_grad_norm": 5.0,
+          "total_samples": 5010
+        }
+      },
+      "accountant": "prv (Opacus PrivacyEngine default)",
+      "checkpoint": "experiments/cifar10/checkpoints\\dp_nm_1.10_C_5.00_seed43.pt",
+      "checkpoint_path": "experiments/cifar10/checkpoints\\dp_nm_1.10_C_5.00_seed43.pt"
+    },
+    {
+      "dataset": "cifar10",
+      "model_type": "dp-sgd",
+      "config_key": "nm_1.10_C_5.00",
+      "config_label": "nm=1.10, C=5.00",
+      "noise_multiplier": 1.1,
+      "max_grad_norm": 5.0,
+      "clip_norm": 5.0,
+      "unclipped": false,
+      "epsilon": 4.091074,
+      "epsilon_note": null,
+      "delta": 1e-05,
+      "epochs": 50,
+      "batch_size": 64,
+      "learning_rate": 0.05,
+      "seed": 44,
+      "test_accuracy": 23.91,
+      "test_loss": 2.6484,
+      "train_accuracy": 26.06,
+      "train_loss": 2.5623,
+      "generalization_gap": 0.0215,
+      "training_time_sec": 292.09,
+      "sample_rate": 0.01282051282051282,
+      "steps_per_epoch": 78,
+      "expected_batch_size": 64,
+      "total_optimizer_steps": 3900,
+      "skipped_empty_batches": 0,
+      "accountant_history": [
+        [
+          1.1,
+          0.01282051282051282,
+          3900
+        ]
+      ],
+      "batch_size_stats": {
+        "mean": 64.01794871794871,
+        "std": 8.006803894985486,
+        "min": 38,
+        "max": 97,
+        "n_batches": 3900
+      },
+      "clipping_diagnostics": {
+        "epoch_1": {
+          "mean_norm": 8.676468864956652,
+          "median_norm": 6.683441162109375,
+          "p95_norm": 21.569732284545903,
+          "clipped_fraction": 0.6185297079556898,
+          "max_grad_norm": 5.0,
+          "total_samples": 4965
+        },
+        "epoch_50": {
+          "mean_norm": 101.2450456566812,
+          "median_norm": 88.61959075927734,
+          "p95_norm": 215.881851196289,
+          "clipped_fraction": 0.9914668833807395,
+          "max_grad_norm": 5.0,
+          "total_samples": 4922
+        }
+      },
+      "accountant": "prv (Opacus PrivacyEngine default)",
+      "checkpoint": "experiments/cifar10/checkpoints\\dp_nm_1.10_C_5.00_seed44.pt",
+      "checkpoint_path": "experiments/cifar10/checkpoints\\dp_nm_1.10_C_5.00_seed44.pt"
+    },
+    {
+      "dataset": "cifar10",
+      "model_type": "dp-sgd",
+      "config_key": "nm_0.30_C_10.00",
+      "config_label": "nm=0.30, C=10.00",
+      "noise_multiplier": 0.3,
+      "max_grad_norm": 10.0,
+      "clip_norm": 10.0,
+      "unclipped": false,
+      "epsilon": 193.497362,
+      "epsilon_note": null,
+      "delta": 1e-05,
+      "epochs": 50,
+      "batch_size": 64,
+      "learning_rate": 0.05,
+      "seed": 42,
+      "test_accuracy": 42.68,
+      "test_loss": 2.9735,
+      "train_accuracy": 52.3,
+      "train_loss": 2.2047,
+      "generalization_gap": 0.0962,
+      "training_time_sec": 664.28,
+      "sample_rate": 0.01282051282051282,
+      "steps_per_epoch": 78,
+      "expected_batch_size": 64,
+      "total_optimizer_steps": 3900,
+      "skipped_empty_batches": 0,
+      "accountant_history": [
+        [
+          0.3,
+          0.01282051282051282,
+          3900
+        ]
+      ],
+      "batch_size_stats": {
+        "mean": 64.04897435897436,
+        "std": 8.12008661532426,
+        "min": 37,
+        "max": 93,
+        "n_batches": 3900
+      },
+      "clipping_diagnostics": {
+        "epoch_1": {
+          "mean_norm": 7.066061854219465,
+          "median_norm": 3.8078794479370117,
+          "p95_norm": 22.093027114868164,
+          "clipped_fraction": 0.2453509298140372,
+          "max_grad_norm": 10.0,
+          "total_samples": 5001
+        },
+        "epoch_50": {
+          "mean_norm": 127.79716408754237,
+          "median_norm": 112.35929107666016,
+          "p95_norm": 330.0343780517576,
+          "clipped_fraction": 0.7517144009681324,
+          "max_grad_norm": 10.0,
+          "total_samples": 4958
+        }
+      },
+      "accountant": "prv (Opacus PrivacyEngine default)",
+      "checkpoint": "experiments/cifar10/checkpoints\\dp_nm_0.30_C_10.00_seed42.pt",
+      "checkpoint_path": "experiments/cifar10/checkpoints\\dp_nm_0.30_C_10.00_seed42.pt"
+    },
+    {
+      "dataset": "cifar10",
+      "model_type": "dp-sgd",
+      "config_key": "nm_0.30_C_10.00",
+      "config_label": "nm=0.30, C=10.00",
+      "noise_multiplier": 0.3,
+      "max_grad_norm": 10.0,
+      "clip_norm": 10.0,
+      "unclipped": false,
+      "epsilon": 193.497362,
+      "epsilon_note": null,
+      "delta": 1e-05,
+      "epochs": 50,
+      "batch_size": 64,
+      "learning_rate": 0.05,
+      "seed": 43,
+      "test_accuracy": 40.9,
+      "test_loss": 2.7662,
+      "train_accuracy": 50.56,
+      "train_loss": 2.052,
+      "generalization_gap": 0.0966,
+      "training_time_sec": 896.47,
+      "sample_rate": 0.01282051282051282,
+      "steps_per_epoch": 78,
+      "expected_batch_size": 64,
+      "total_optimizer_steps": 3900,
+      "skipped_empty_batches": 0,
+      "accountant_history": [
+        [
+          0.3,
+          0.01282051282051282,
+          3900
+        ]
+      ],
+      "batch_size_stats": {
+        "mean": 64.06487179487179,
+        "std": 7.737696394689052,
+        "min": 40,
+        "max": 94,
+        "n_batches": 3900
+      },
+      "clipping_diagnostics": {
+        "epoch_1": {
+          "mean_norm": 3.771804914317758,
+          "median_norm": 2.7208964824676514,
+          "p95_norm": 10.005709457397462,
+          "clipped_fraction": 0.05039840637450199,
+          "max_grad_norm": 10.0,
+          "total_samples": 5020
+        },
+        "epoch_50": {
+          "mean_norm": 110.98025067853054,
+          "median_norm": 100.0683479309082,
+          "p95_norm": 277.56570587158205,
+          "clipped_fraction": 0.7598802395209581,
+          "max_grad_norm": 10.0,
+          "total_samples": 5010
+        }
+      },
+      "accountant": "prv (Opacus PrivacyEngine default)",
+      "checkpoint": "experiments/cifar10/checkpoints\\dp_nm_0.30_C_10.00_seed43.pt",
+      "checkpoint_path": "experiments/cifar10/checkpoints\\dp_nm_0.30_C_10.00_seed43.pt"
+    },
+    {
+      "dataset": "cifar10",
+      "model_type": "dp-sgd",
+      "config_key": "nm_0.30_C_10.00",
+      "config_label": "nm=0.30, C=10.00",
+      "noise_multiplier": 0.3,
+      "max_grad_norm": 10.0,
+      "clip_norm": 10.0,
+      "unclipped": false,
+      "epsilon": 193.497362,
+      "epsilon_note": null,
+      "delta": 1e-05,
+      "epochs": 50,
+      "batch_size": 64,
+      "learning_rate": 0.05,
+      "seed": 44,
+      "test_accuracy": 40.79,
+      "test_loss": 3.0909,
+      "train_accuracy": 51.8,
+      "train_loss": 2.1806,
+      "generalization_gap": 0.1101,
+      "training_time_sec": 1005.73,
+      "sample_rate": 0.01282051282051282,
+      "steps_per_epoch": 78,
+      "expected_batch_size": 64,
+      "total_optimizer_steps": 3900,
+      "skipped_empty_batches": 0,
+      "accountant_history": [
+        [
+          0.3,
+          0.01282051282051282,
+          3900
+        ]
+      ],
+      "batch_size_stats": {
+        "mean": 64.01794871794871,
+        "std": 8.006803894985486,
+        "min": 38,
+        "max": 97,
+        "n_batches": 3900
+      },
+      "clipping_diagnostics": {
+        "epoch_1": {
+          "mean_norm": 4.415555524297831,
+          "median_norm": 3.128166913986206,
+          "p95_norm": 11.71834430694582,
+          "clipped_fraction": 0.0783484390735146,
+          "max_grad_norm": 10.0,
+          "total_samples": 4965
+        },
+        "epoch_50": {
+          "mean_norm": 124.66446504932543,
+          "median_norm": 100.32875061035156,
+          "p95_norm": 336.3257095336914,
+          "clipped_fraction": 0.7403494514425031,
+          "max_grad_norm": 10.0,
+          "total_samples": 4922
+        }
+      },
+      "accountant": "prv (Opacus PrivacyEngine default)",
+      "checkpoint": "experiments/cifar10/checkpoints\\dp_nm_0.30_C_10.00_seed44.pt",
+      "checkpoint_path": "experiments/cifar10/checkpoints\\dp_nm_0.30_C_10.00_seed44.pt"
+    },
+    {
+      "dataset": "cifar10",
+      "model_type": "dp-sgd",
+      "config_key": "nm_1.10_C_10.00",
+      "config_label": "nm=1.10, C=10.00",
+      "noise_multiplier": 1.1,
+      "max_grad_norm": 10.0,
+      "clip_norm": 10.0,
+      "unclipped": false,
+      "epsilon": 4.091074,
+      "epsilon_note": null,
+      "delta": 1e-05,
+      "epochs": 50,
+      "batch_size": 64,
+      "learning_rate": 0.05,
+      "seed": 42,
+      "test_accuracy": 9.91,
+      "test_loss": 5.8862,
+      "train_accuracy": 10.04,
+      "train_loss": 6.9664,
+      "generalization_gap": 0.0013,
+      "training_time_sec": 1097.44,
+      "sample_rate": 0.01282051282051282,
+      "steps_per_epoch": 78,
+      "expected_batch_size": 64,
+      "total_optimizer_steps": 3900,
+      "skipped_empty_batches": 0,
+      "accountant_history": [
+        [
+          1.1,
+          0.01282051282051282,
+          3900
+        ]
+      ],
+      "batch_size_stats": {
+        "mean": 64.04897435897436,
+        "std": 8.12008661532426,
+        "min": 37,
+        "max": 93,
+        "n_batches": 3900
+      },
+      "clipping_diagnostics": {
+        "epoch_1": {
+          "mean_norm": 30.34633705707055,
+          "median_norm": 28.302562713623047,
+          "p95_norm": 66.50701141357422,
+          "clipped_fraction": 0.8026394721055788,
+          "max_grad_norm": 10.0,
+          "total_samples": 5001
+        },
+        "epoch_50": {
+          "mean_norm": 273.82880009696567,
+          "median_norm": 8.060750007629395,
+          "p95_norm": 8.641593933105469,
+          "clipped_fraction": 0.0318676885841065,
+          "max_grad_norm": 10.0,
+          "total_samples": 4958
+        }
+      },
+      "accountant": "prv (Opacus PrivacyEngine default)",
+      "checkpoint": "experiments/cifar10/checkpoints\\dp_nm_1.10_C_10.00_seed42.pt",
+      "checkpoint_path": "experiments/cifar10/checkpoints\\dp_nm_1.10_C_10.00_seed42.pt"
+    },
+    {
+      "dataset": "cifar10",
+      "model_type": "dp-sgd",
+      "config_key": "nm_1.10_C_10.00",
+      "config_label": "nm=1.10, C=10.00",
+      "noise_multiplier": 1.1,
+      "max_grad_norm": 10.0,
+      "clip_norm": 10.0,
+      "unclipped": false,
+      "epsilon": 4.091074,
+      "epsilon_note": null,
+      "delta": 1e-05,
+      "epochs": 50,
+      "batch_size": 64,
+      "learning_rate": 0.05,
+      "seed": 43,
+      "test_accuracy": 9.69,
+      "test_loss": 18.89,
+      "train_accuracy": 9.58,
+      "train_loss": 15.1323,
+      "generalization_gap": -0.0011,
+      "training_time_sec": 115.63,
+      "sample_rate": 0.01282051282051282,
+      "steps_per_epoch": 78,
+      "expected_batch_size": 64,
+      "total_optimizer_steps": 3900,
+      "skipped_empty_batches": 0,
+      "accountant_history": [
+        [
+          1.1,
+          0.01282051282051282,
+          3900
+        ]
+      ],
+      "batch_size_stats": {
+        "mean": 64.06487179487179,
+        "std": 7.737696394689052,
+        "min": 40,
+        "max": 94,
+        "n_batches": 3900
+      },
+      "clipping_diagnostics": {
+        "epoch_1": {
+          "mean_norm": 28.891158941922434,
+          "median_norm": 24.58506679534912,
+          "p95_norm": 71.23655891418458,
+          "clipped_fraction": 0.749203187250996,
+          "max_grad_norm": 10.0,
+          "total_samples": 5020
+        },
+        "epoch_50": {
+          "mean_norm": 506.0721672525541,
+          "median_norm": 7.4904584884643555,
+          "p95_norm": 8.018959045410156,
+          "clipped_fraction": 0.04431137724550898,
+          "max_grad_norm": 10.0,
+          "total_samples": 5010
+        }
+      },
+      "accountant": "prv (Opacus PrivacyEngine default)",
+      "checkpoint": "experiments/cifar10/checkpoints\\dp_nm_1.10_C_10.00_seed43.pt",
+      "checkpoint_path": "experiments/cifar10/checkpoints\\dp_nm_1.10_C_10.00_seed43.pt"
+    },
+    {
+      "dataset": "cifar10",
+      "model_type": "dp-sgd",
+      "config_key": "nm_1.10_C_10.00",
+      "config_label": "nm=1.10, C=10.00",
+      "noise_multiplier": 1.1,
+      "max_grad_norm": 10.0,
+      "clip_norm": 10.0,
+      "unclipped": false,
+      "epsilon": 4.091074,
+      "epsilon_note": null,
+      "delta": 1e-05,
+      "epochs": 50,
+      "batch_size": 64,
+      "learning_rate": 0.05,
+      "seed": 44,
+      "test_accuracy": 10.28,
+      "test_loss": 4.5334,
+      "train_accuracy": 9.78,
+      "train_loss": 4.3898,
+      "generalization_gap": -0.005,
+      "training_time_sec": 997.89,
+      "sample_rate": 0.01282051282051282,
+      "steps_per_epoch": 78,
+      "expected_batch_size": 64,
+      "total_optimizer_steps": 3900,
+      "skipped_empty_batches": 0,
+      "accountant_history": [
+        [
+          1.1,
+          0.01282051282051282,
+          3900
+        ]
+      ],
+      "batch_size_stats": {
+        "mean": 64.01794871794871,
+        "std": 8.006803894985486,
+        "min": 38,
+        "max": 97,
+        "n_batches": 3900
+      },
+      "clipping_diagnostics": {
+        "epoch_1": {
+          "mean_norm": 29.854333136881227,
+          "median_norm": 26.20393180847168,
+          "p95_norm": 71.56335754394533,
+          "clipped_fraction": 0.7760322255790534,
+          "max_grad_norm": 10.0,
+          "total_samples": 4965
+        },
+        "epoch_50": {
+          "mean_norm": 113.68335524216441,
+          "median_norm": 7.136502265930176,
+          "p95_norm": 7.619734287261963,
+          "clipped_fraction": 0.036164160910199104,
+          "max_grad_norm": 10.0,
+          "total_samples": 4922
+        }
+      },
+      "accountant": "prv (Opacus PrivacyEngine default)",
+      "checkpoint": "experiments/cifar10/checkpoints\\dp_nm_1.10_C_10.00_seed44.pt",
+      "checkpoint_path": "experiments/cifar10/checkpoints\\dp_nm_1.10_C_10.00_seed44.pt"
+    },
+    {
+      "dataset": "cifar10",
+      "model_type": "dp-sgd",
+      "config_key": "nm_0.30_C_50.00",
+      "config_label": "nm=0.30, C=50.00",
+      "noise_multiplier": 0.3,
+      "max_grad_norm": 50.0,
+      "clip_norm": 50.0,
+      "unclipped": false,
+      "epsilon": 193.497362,
+      "epsilon_note": null,
+      "delta": 1e-05,
+      "epochs": 50,
+      "batch_size": 64,
+      "learning_rate": 0.05,
+      "seed": 42,
+      "test_accuracy": 10.16,
+      "test_loss": 27.3104,
+      "train_accuracy": 10.12,
+      "train_loss": 20.8778,
+      "generalization_gap": -0.0004,
+      "training_time_sec": 123.22,
+      "sample_rate": 0.01282051282051282,
+      "steps_per_epoch": 78,
+      "expected_batch_size": 64,
+      "total_optimizer_steps": 3900,
+      "skipped_empty_batches": 0,
+      "accountant_history": [
+        [
+          0.3,
+          0.01282051282051282,
+          3900
+        ]
+      ],
+      "batch_size_stats": {
+        "mean": 64.04897435897436,
+        "std": 8.12008661532426,
+        "min": 37,
+        "max": 93,
+        "n_batches": 3900
+      },
+      "clipping_diagnostics": {
+        "epoch_1": {
+          "mean_norm": 30.33748487440783,
+          "median_norm": 28.286651611328125,
+          "p95_norm": 61.39651107788086,
+          "clipped_fraction": 0.1251749650069986,
+          "max_grad_norm": 50.0,
+          "total_samples": 5001
+        },
+        "epoch_50": {
+          "mean_norm": 389.6528038569512,
+          "median_norm": 10.378942489624023,
+          "p95_norm": 11.255573272705078,
+          "clipped_fraction": 0.016135538523598225,
+          "max_grad_norm": 50.0,
+          "total_samples": 4958
+        }
+      },
+      "accountant": "prv (Opacus PrivacyEngine default)",
+      "checkpoint": "experiments/cifar10/checkpoints\\dp_nm_0.30_C_50.00_seed42.pt",
+      "checkpoint_path": "experiments/cifar10/checkpoints\\dp_nm_0.30_C_50.00_seed42.pt"
+    },
+    {
+      "dataset": "cifar10",
+      "model_type": "dp-sgd",
+      "config_key": "nm_0.30_C_50.00",
+      "config_label": "nm=0.30, C=50.00",
+      "noise_multiplier": 0.3,
+      "max_grad_norm": 50.0,
+      "clip_norm": 50.0,
+      "unclipped": false,
+      "epsilon": 193.497362,
+      "epsilon_note": null,
+      "delta": 1e-05,
+      "epochs": 50,
+      "batch_size": 64,
+      "learning_rate": 0.05,
+      "seed": 43,
+      "test_accuracy": 9.94,
+      "test_loss": 33.8191,
+      "train_accuracy": 9.74,
+      "train_loss": 30.4044,
+      "generalization_gap": -0.002,
+      "training_time_sec": 109.69,
+      "sample_rate": 0.01282051282051282,
+      "steps_per_epoch": 78,
+      "expected_batch_size": 64,
+      "total_optimizer_steps": 3900,
+      "skipped_empty_batches": 0,
+      "accountant_history": [
+        [
+          0.3,
+          0.01282051282051282,
+          3900
+        ]
+      ],
+      "batch_size_stats": {
+        "mean": 64.06487179487179,
+        "std": 7.737696394689052,
+        "min": 40,
+        "max": 94,
+        "n_batches": 3900
+      },
+      "clipping_diagnostics": {
+        "epoch_1": {
+          "mean_norm": 25.119096045843158,
+          "median_norm": 25.319229125976562,
+          "p95_norm": 46.49344444274902,
+          "clipped_fraction": 0.030278884462151396,
+          "max_grad_norm": 50.0,
+          "total_samples": 5020
+        },
+        "epoch_50": {
+          "mean_norm": 621.0545710220308,
+          "median_norm": 10.084776878356934,
+          "p95_norm": 10.673410415649414,
+          "clipped_fraction": 0.012574850299401197,
+          "max_grad_norm": 50.0,
+          "total_samples": 5010
+        }
+      },
+      "accountant": "prv (Opacus PrivacyEngine default)",
+      "checkpoint": "experiments/cifar10/checkpoints\\dp_nm_0.30_C_50.00_seed43.pt",
+      "checkpoint_path": "experiments/cifar10/checkpoints\\dp_nm_0.30_C_50.00_seed43.pt"
+    },
+    {
+      "dataset": "cifar10",
+      "model_type": "dp-sgd",
+      "config_key": "nm_0.30_C_50.00",
+      "config_label": "nm=0.30, C=50.00",
+      "noise_multiplier": 0.3,
+      "max_grad_norm": 50.0,
+      "clip_norm": 50.0,
+      "unclipped": false,
+      "epsilon": 193.497362,
+      "epsilon_note": null,
+      "delta": 1e-05,
+      "epochs": 50,
+      "batch_size": 64,
+      "learning_rate": 0.05,
+      "seed": 44,
+      "test_accuracy": 9.96,
+      "test_loss": 16.8206,
+      "train_accuracy": 9.66,
+      "train_loss": 5.9726,
+      "generalization_gap": -0.003,
+      "training_time_sec": 1000.0,
+      "sample_rate": 0.01282051282051282,
+      "steps_per_epoch": 78,
+      "expected_batch_size": 64,
+      "total_optimizer_steps": 3900,
+      "skipped_empty_batches": 0,
+      "accountant_history": [
+        [
+          0.3,
+          0.01282051282051282,
+          3900
+        ]
+      ],
+      "batch_size_stats": {
+        "mean": 64.01794871794871,
+        "std": 8.006803894985486,
+        "min": 38,
+        "max": 97,
+        "n_batches": 3900
+      },
+      "clipping_diagnostics": {
+        "epoch_1": {
+          "mean_norm": 28.610355383055687,
+          "median_norm": 26.83226776123047,
+          "p95_norm": 58.82550125122073,
+          "clipped_fraction": 0.09546827794561934,
+          "max_grad_norm": 50.0,
+          "total_samples": 4965
+        },
+        "epoch_50": {
+          "mean_norm": 329.12643501894144,
+          "median_norm": 9.371520042419434,
+          "p95_norm": 10.339964866638184,
+          "clipped_fraction": 0.01645672490857375,
+          "max_grad_norm": 50.0,
+          "total_samples": 4922
+        }
+      },
+      "accountant": "prv (Opacus PrivacyEngine default)",
+      "checkpoint": "experiments/cifar10/checkpoints\\dp_nm_0.30_C_50.00_seed44.pt",
+      "checkpoint_path": "experiments/cifar10/checkpoints\\dp_nm_0.30_C_50.00_seed44.pt"
+    },
+    {
+      "dataset": "cifar10",
+      "model_type": "dp-sgd",
+      "config_key": "nm_1.10_C_50.00",
+      "config_label": "nm=1.10, C=50.00",
+      "noise_multiplier": 1.1,
+      "max_grad_norm": 50.0,
+      "clip_norm": 50.0,
+      "unclipped": false,
+      "epsilon": 4.091074,
+      "epsilon_note": null,
+      "delta": 1e-05,
+      "epochs": 50,
+      "batch_size": 64,
+      "learning_rate": 0.05,
+      "seed": 42,
+      "test_accuracy": 9.92,
+      "test_loss": 236569.5922,
+      "train_accuracy": 10.44,
+      "train_loss": 214582.8094,
+      "generalization_gap": 0.0052,
+      "training_time_sec": 122.11,
+      "sample_rate": 0.01282051282051282,
+      "steps_per_epoch": 78,
+      "expected_batch_size": 64,
+      "total_optimizer_steps": 3900,
+      "skipped_empty_batches": 0,
+      "accountant_history": [
+        [
+          1.1,
+          0.01282051282051282,
+          3900
+        ]
+      ],
+      "batch_size_stats": {
+        "mean": 64.04897435897436,
+        "std": 8.12008661532426,
+        "min": 37,
+        "max": 93,
+        "n_batches": 3900
+      },
+      "clipping_diagnostics": {
+        "epoch_1": {
+          "mean_norm": 4474.889187276233,
+          "median_norm": 4095.155029296875,
+          "p95_norm": 11444.0302734375,
+          "clipped_fraction": 0.876624675064987,
+          "max_grad_norm": 50.0,
+          "total_samples": 5001
+        },
+        "epoch_50": {
+          "mean_norm": 1176380.5736812921,
+          "median_norm": 29.852046966552734,
+          "p95_norm": 2660.60107421875,
+          "clipped_fraction": 0.06151674062121823,
+          "max_grad_norm": 50.0,
+          "total_samples": 4958
+        }
+      },
+      "accountant": "prv (Opacus PrivacyEngine default)",
+      "checkpoint": "experiments/cifar10/checkpoints\\dp_nm_1.10_C_50.00_seed42.pt",
+      "checkpoint_path": "experiments/cifar10/checkpoints\\dp_nm_1.10_C_50.00_seed42.pt"
+    },
+    {
+      "dataset": "cifar10",
+      "model_type": "dp-sgd",
+      "config_key": "nm_1.10_C_50.00",
+      "config_label": "nm=1.10, C=50.00",
+      "noise_multiplier": 1.1,
+      "max_grad_norm": 50.0,
+      "clip_norm": 50.0,
+      "unclipped": false,
+      "epsilon": 4.091074,
+      "epsilon_note": null,
+      "delta": 1e-05,
+      "epochs": 50,
+      "batch_size": 64,
+      "learning_rate": 0.05,
+      "seed": 43,
+      "test_accuracy": 10.07,
+      "test_loss": 209728.5266,
+      "train_accuracy": 10.08,
+      "train_loss": 170710.2031,
+      "generalization_gap": 0.0001,
+      "training_time_sec": 108.83,
+      "sample_rate": 0.01282051282051282,
+      "steps_per_epoch": 78,
+      "expected_batch_size": 64,
+      "total_optimizer_steps": 3900,
+      "skipped_empty_batches": 0,
+      "accountant_history": [
+        [
+          1.1,
+          0.01282051282051282,
+          3900
+        ]
+      ],
+      "batch_size_stats": {
+        "mean": 64.06487179487179,
+        "std": 7.737696394689052,
+        "min": 40,
+        "max": 94,
+        "n_batches": 3900
+      },
+      "clipping_diagnostics": {
+        "epoch_1": {
+          "mean_norm": 4185.2993128027765,
+          "median_norm": 4167.132568359375,
+          "p95_norm": 10227.83037109375,
+          "clipped_fraction": 0.8657370517928287,
+          "max_grad_norm": 50.0,
+          "total_samples": 5020
+        },
+        "epoch_50": {
+          "mean_norm": 1498650.4583430064,
+          "median_norm": 26.975360870361328,
+          "p95_norm": 34.400508880615234,
+          "clipped_fraction": 0.04131736526946108,
+          "max_grad_norm": 50.0,
+          "total_samples": 5010
+        }
+      },
+      "accountant": "prv (Opacus PrivacyEngine default)",
+      "checkpoint": "experiments/cifar10/checkpoints\\dp_nm_1.10_C_50.00_seed43.pt",
+      "checkpoint_path": "experiments/cifar10/checkpoints\\dp_nm_1.10_C_50.00_seed43.pt"
+    },
+    {
+      "dataset": "cifar10",
+      "model_type": "dp-sgd",
+      "config_key": "nm_1.10_C_50.00",
+      "config_label": "nm=1.10, C=50.00",
+      "noise_multiplier": 1.1,
+      "max_grad_norm": 50.0,
+      "clip_norm": 50.0,
+      "unclipped": false,
+      "epsilon": 4.091074,
+      "epsilon_note": null,
+      "delta": 1e-05,
+      "epochs": 50,
+      "batch_size": 64,
+      "learning_rate": 0.05,
+      "seed": 44,
+      "test_accuracy": 10.11,
+      "test_loss": 76078.4922,
+      "train_accuracy": 9.94,
+      "train_loss": 59420.1301,
+      "generalization_gap": -0.0017,
+      "training_time_sec": 657.86,
+      "sample_rate": 0.01282051282051282,
+      "steps_per_epoch": 78,
+      "expected_batch_size": 64,
+      "total_optimizer_steps": 3900,
+      "skipped_empty_batches": 0,
+      "accountant_history": [
+        [
+          1.1,
+          0.01282051282051282,
+          3900
+        ]
+      ],
+      "batch_size_stats": {
+        "mean": 64.01794871794871,
+        "std": 8.006803894985486,
+        "min": 38,
+        "max": 97,
+        "n_batches": 3900
+      },
+      "clipping_diagnostics": {
+        "epoch_1": {
+          "mean_norm": 6992.795178967057,
+          "median_norm": 4718.919921875,
+          "p95_norm": 21166.389843750003,
+          "clipped_fraction": 0.875730110775428,
+          "max_grad_norm": 50.0,
+          "total_samples": 4965
+        },
+        "epoch_50": {
+          "mean_norm": 845094.2330817429,
+          "median_norm": 25.347352981567383,
+          "p95_norm": 31.56317901611328,
+          "clipped_fraction": 0.03149126371393742,
+          "max_grad_norm": 50.0,
+          "total_samples": 4922
+        }
+      },
+      "accountant": "prv (Opacus PrivacyEngine default)",
+      "checkpoint": "experiments/cifar10/checkpoints\\dp_nm_1.10_C_50.00_seed44.pt",
+      "checkpoint_path": "experiments/cifar10/checkpoints\\dp_nm_1.10_C_50.00_seed44.pt"
+    }
+  ]
+}
