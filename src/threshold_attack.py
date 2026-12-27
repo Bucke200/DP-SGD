@@ -49,6 +49,7 @@ if str(REPO_ROOT) not in sys.path:
 
 import config
 from src.model import get_model
+from src.utils import portable_checkpoint_path
 
 
 def _load_config() -> dict:
@@ -514,7 +515,7 @@ def main():
 
     results = []
     for entry in entries:
-        ckpt = Path(entry.get("checkpoint_path") or entry["checkpoint"])
+        ckpt = portable_checkpoint_path(entry.get("checkpoint_path") or entry["checkpoint"])
         if not ckpt.is_absolute():
             ckpt = REPO_ROOT / ckpt
         if not ckpt.exists():

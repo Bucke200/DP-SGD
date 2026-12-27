@@ -540,7 +540,7 @@ def evaluate_grid(
             # Prepare seed scores for compute_bootstrap_auc_ci
             seed_scores = []
             for cr in matching_ckpts:
-                stem = Path(cr["checkpoint_path"]).stem
+                stem = Path(cr["checkpoint_path"].replace("\\", "/")).stem
                 d = scores_cache[stem]
                 seed_scores.append({
                     "mem_loss": d[f"member_{sig}"],
