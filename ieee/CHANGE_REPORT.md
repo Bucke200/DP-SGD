@@ -101,5 +101,5 @@ Implemented in `src/sweep_controls.py` (training, with full mechanics logging) a
 ## 5. Open items requiring the author's decision before publication
 
 1. **Author block** (department, organization, city, country, email, and the full author list — the source byline says "Srinjay Panja et al." but `CITATION.cff` lists one author).
-2. **Public posting:** nothing has been pushed to GitHub or posted anywhere. Per IEEE policy, pre-peer-review drafts may be posted to arXiv/TechRxiv, an institutional repository, or the author's personal site without counting as prior publication; after acceptance, the posted version must be replaced with the citation/DOI or the accepted version with the IEEE copyright notice. Recommend arXiv or TechRxiv for timestamping.
+2. **Public posting:** approved by the author; branch pushed and PR opened. Per IEEE policy, pre-peer-review drafts may be posted to arXiv/TechRxiv, an institutional repository, or the author's personal site without counting as prior publication; after acceptance, the posted version must be replaced with the citation/DOI or the accepted version with the IEEE copyright notice. Recommend arXiv or TechRxiv for timestamping.
 3. Optional: an Acknowledgment/funding statement (none exists in the source).
