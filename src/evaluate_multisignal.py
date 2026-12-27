@@ -8,8 +8,14 @@ across all 45 existing checkpoints using three signals:
   3. mentr: negative modified prediction entropy (Song & Mittal, USENIX Security 2021)
 
 Computes 1000-resample bootstrap 95% CIs (via compute_bootstrap_auc_ci from src.sweep_clipping),
-derives p-values for H0: AUC = 0.50, and applies Benjamini-Hochberg FDR correction at q = 0.05
-across the full family of 135 tests (45 checkpoints x 3 signals).
+derives p-values for H0: AUC = 0.50, and applies Benjamini-Hochberg FDR correction at q = 0.05.
+
+FDR family: the 90 NON-DUPLICATE tests (45 checkpoints x 2 signals: loss and mentr).
+Confidence is an exact rank-equivalent duplicate of loss under a global threshold
+(p_conf = exp(-loss)), so including it in the family would double-count hypotheses.
+Confidence tests inherit the BH verdict of their loss counterpart and are flagged
+as family non-members; the legacy full 135-test family is also reported for
+reference (it yields identical per-test verdicts).
 
 Outputs:
   experiments/cifar10/results/multisignal_attack.json
@@ -222,7 +228,7 @@ def evaluate_grid(
     print("=" * 80)
     print(f"EVALUATING 3 SIGNALS ACROSS 45 CHECKPOINTS [{dataset.upper()}] on {device}")
     print(f"Signals: {SIGNALS}")
-    print(f"Total hypothesis tests: 45 x 3 = 135")
+    print(f"Total hypothesis tests: 45 x 3 = 135 (FDR family: 90 non-duplicate tests, loss + mentr)")
     print("=" * 80)
 
     individual_tests = []
@@ -374,44 +380,95 @@ def evaluate_grid(
     assert len(individual_tests) == 135, f"Expected 135 tests, got {len(individual_tests)}"
 
     # ── Multiple Comparison Correction (Benjamini-Hochberg) ────────────
-    print("\nApplying Benjamini-Hochberg FDR correction at q = 0.05 across full family of 135 tests...")
+    # Primary family: the 90 non-duplicate tests (45 checkpoints x 2 signals:
+    # loss and mentr). Confidence is an exact rank-equivalent duplicate of loss
+    # under a global threshold (p_conf = exp(-loss)), so including it would
+    # double-count hypotheses. Confidence tests inherit the verdict of their
+    # loss counterpart and are flagged as family non-members.
+    FAMILY_SIGNALS = ("loss", "mentr")
+    family_idx = [i for i, t in enumerate(individual_tests) if t["signal"] in FAMILY_SIGNALS]
+    assert len(family_idx) == 90, f"Expected 90 non-duplicate family tests, got {len(family_idx)}"
+    print("\nApplying Benjamini-Hochberg FDR correction at q = 0.05 across the 90 non-duplicate tests (loss + mentr)...")
+    print("  (confidence is rank-equivalent to loss and excluded from the family; the legacy 135-test family is reported for reference)")
 
     # Two-sided p-values for H0: AUC = 0.50
-    p_vals_2 = np.array([t["uncorrected_p"] for t in individual_tests])
+    p_vals_2 = np.array([individual_tests[i]["uncorrected_p"] for i in family_idx])
     rej_2, q_vals_2 = benjamini_hochberg(p_vals_2, q=0.05)
 
     # One-sided (greater) p-values for H1: AUC > 0.50
-    p_vals_g = np.array([t["p_value_greater"] for t in individual_tests])
+    p_vals_g = np.array([individual_tests[i]["p_value_greater"] for i in family_idx])
     rej_g, q_vals_g = benjamini_hochberg(p_vals_g, q=0.05)
 
-    for i, t in enumerate(individual_tests):
-        t["bh_q_value"] = float(q_vals_2[i])
-        t["bh_significant"] = bool(rej_2[i])
-        t["bh_verdict"] = "Significant" if rej_2[i] else "Not Significant"
+    # Reference-only: legacy full 135-test family (includes duplicate confidence tests)
+    p_all_2 = np.array([t["uncorrected_p"] for t in individual_tests])
+    rej_all_2, q_all_2 = benjamini_hochberg(p_all_2, q=0.05)
+    p_all_g = np.array([t["p_value_greater"] for t in individual_tests])
+    rej_all_g, q_all_g = benjamini_hochberg(p_all_g, q=0.05)
 
-        t["bh_q_value_greater"] = float(q_vals_g[i])
-        t["bh_significant_greater"] = bool(rej_g[i])
-        t["bh_verdict_greater"] = "Significant" if rej_g[i] else "Not Significant"
+    # Assign the 90-family verdicts; remember loss verdicts so the duplicate
+    # confidence tests can mirror them.
+    loss_verdict = {}
+    for k, i in enumerate(family_idx):
+        t = individual_tests[i]
+        t["family_member"] = True
+        t["bh_q_value"] = float(q_vals_2[k])
+        t["bh_significant"] = bool(rej_2[k])
+        t["bh_verdict"] = "Significant" if rej_2[k] else "Not Significant"
+        t["bh_q_value_greater"] = float(q_vals_g[k])
+        t["bh_significant_greater"] = bool(rej_g[k])
+        t["bh_verdict_greater"] = "Significant" if rej_g[k] else "Not Significant"
+        if t["signal"] == "loss":
+            loss_verdict[t["stem"]] = (
+                float(q_vals_2[k]), bool(rej_2[k]), float(q_vals_g[k]), bool(rej_g[k]),
+            )
+
+    for i, t in enumerate(individual_tests):
+        if t["signal"] == "confidence":
+            q2, r2, qg, rg = loss_verdict[t["stem"]]
+            t["family_member"] = False
+            t["duplicate_of"] = "loss"
+            t["bh_q_value"] = q2
+            t["bh_significant"] = r2
+            t["bh_verdict"] = "Significant" if r2 else "Not Significant"
+            t["bh_q_value_greater"] = qg
+            t["bh_significant_greater"] = rg
+            t["bh_verdict_greater"] = "Significant" if rg else "Not Significant"
+        # Reference-only fields from the legacy full 135-test family
+        t["bh_q_value_full_family_135"] = float(q_all_2[i])
+        t["bh_significant_full_family_135"] = bool(rej_all_2[i])
+        t["bh_q_value_greater_full_family_135"] = float(q_all_g[i])
+        t["bh_significant_greater_full_family_135"] = bool(rej_all_g[i])
 
         # Update in checkpoint_results
         stem = t["stem"]
         sig = t["signal"]
         for cr in checkpoint_results:
             if cr["checkpoint_path"] == t["checkpoint"]:
-                cr["signals"][sig]["bh_q_value"] = float(q_vals_2[i])
-                cr["signals"][sig]["bh_significant"] = bool(rej_2[i])
-                cr["signals"][sig]["bh_verdict"] = "Significant" if rej_2[i] else "Not Significant"
-                cr["signals"][sig]["bh_q_value_greater"] = float(q_vals_g[i])
-                cr["signals"][sig]["bh_significant_greater"] = bool(rej_g[i])
-                cr["signals"][sig]["bh_verdict_greater"] = "Significant" if rej_g[i] else "Not Significant"
+                cr["signals"][sig]["family_member"] = t["family_member"]
+                cr["signals"][sig]["bh_q_value"] = t["bh_q_value"]
+                cr["signals"][sig]["bh_significant"] = t["bh_significant"]
+                cr["signals"][sig]["bh_verdict"] = t["bh_verdict"]
+                cr["signals"][sig]["bh_q_value_greater"] = t["bh_q_value_greater"]
+                cr["signals"][sig]["bh_significant_greater"] = t["bh_significant_greater"]
+                cr["signals"][sig]["bh_verdict_greater"] = t["bh_verdict_greater"]
 
-    n_sig_uncorr_2 = sum(1 for t in individual_tests if t["significant_uncorrected"])
-    n_sig_bh_2 = sum(1 for t in individual_tests if t["bh_significant"])
-    n_sig_uncorr_g = sum(1 for t in individual_tests if t["p_value_greater"] < 0.05)
-    n_sig_bh_g = sum(1 for t in individual_tests if t["bh_significant_greater"])
+    n_sig_uncorr_2 = sum(1 for i in family_idx if individual_tests[i]["significant_uncorrected"])
+    n_sig_bh_2 = sum(1 for i in family_idx if individual_tests[i]["bh_significant"])
+    n_sig_uncorr_g = sum(1 for i in family_idx if individual_tests[i]["p_value_greater"] < 0.05)
+    n_sig_bh_g = sum(1 for i in family_idx if individual_tests[i]["bh_significant_greater"])
 
-    print(f"Two-sided (AUC != 0.50): uncorrected p < 0.05 = {n_sig_uncorr_2}/135, BH-corrected = {n_sig_bh_2}/135")
-    print(f"One-sided (AUC > 0.50) : uncorrected p < 0.05 = {n_sig_uncorr_g}/135, BH-corrected = {n_sig_bh_g}/135")
+    n_all_uncorr_2 = sum(1 for t in individual_tests if t["significant_uncorrected"])
+    n_all_bh_2 = sum(1 for t in individual_tests if t["bh_significant_full_family_135"])
+    n_all_uncorr_g = sum(1 for t in individual_tests if t["p_value_greater"] < 0.05)
+    n_all_bh_g = sum(1 for t in individual_tests if t["bh_significant_greater_full_family_135"])
+    verdict_changes = sum(
+        1 for t in individual_tests if t["bh_significant"] != t["bh_significant_full_family_135"]
+    )
+
+    print(f"Two-sided (AUC != 0.50): uncorrected p < 0.05 = {n_sig_uncorr_2}/90, BH-corrected = {n_sig_bh_2}/90  [90-test family]")
+    print(f"One-sided (AUC > 0.50) : uncorrected p < 0.05 = {n_sig_uncorr_g}/90, BH-corrected = {n_sig_bh_g}/90  [90-test family]")
+    print(f"Reference (legacy 135-test family): two-sided {n_all_bh_2}/135, one-sided {n_all_bh_g}/135")
+    print(f"Per-test BH verdict changes (90-test vs 135-test family): {verdict_changes}")
 
     # ── Per-Configuration Aggregation ──────────────────────────────────
     print(f"\nComputing 1000-resample bootstrap 95% CIs and configuration aggregates...")
@@ -541,6 +598,10 @@ def evaluate_grid(
             "dataset": dataset,
             "n_checkpoints": 45,
             "n_tests": 135,
+            "fdr_family": "non-duplicate tests (loss + mentr)",
+            "n_family_tests": 90,
+            "family_signals": ["loss", "mentr"],
+            "duplicate_signal": "confidence (rank-equivalent to loss under a global threshold; inherits the loss verdict)",
             "n_bootstraps": n_bootstraps,
             "fdr_q": 0.05,
             "signals": SIGNALS,
@@ -548,10 +609,19 @@ def evaluate_grid(
             "scoring_wall_clock_seconds": round(scoring_time, 2),
         },
         "summary": {
+            "family": "90 non-duplicate tests (loss + mentr)",
             "n_uncorrected_significant_two_sided": n_sig_uncorr_2,
             "n_bh_significant_two_sided": n_sig_bh_2,
             "n_uncorrected_significant_greater": n_sig_uncorr_g,
             "n_bh_significant_greater": n_sig_bh_g,
+        },
+        "summary_full_family_135": {
+            "family": "legacy full family (135 tests, includes duplicate confidence tests); reference only",
+            "n_uncorrected_significant_two_sided": n_all_uncorr_2,
+            "n_bh_significant_two_sided": n_all_bh_2,
+            "n_uncorrected_significant_greater": n_all_uncorr_g,
+            "n_bh_significant_greater": n_all_bh_g,
+            "n_per_test_verdict_changes_vs_90_family": verdict_changes,
         },
         "aggregates": aggregates,
         "runs": individual_tests,

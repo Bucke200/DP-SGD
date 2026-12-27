@@ -1,8 +1,12 @@
-torch
-torchvision
-opacus
-numpy
-matplotlib
-scikit-learn
-pytest
-importlib_metadata
+# Pinned to the environment used to produce the archived results in experiments/.
+# Windows + CUDA 12.4 GPU wheels (as used for the archived runs):
+#   pip install -r requirements.txt --index-url https://download.pytorch.org/whl/cu124 --extra-index-url https://pypi.org/simple
+# On CPU-only machines the same version pins install from PyPI directly.
+torch==2.6.0
+torchvision==0.21.0
+opacus==1.6.0
+numpy==2.2.4
+matplotlib==3.10.5
+scikit-learn==1.6.1
+scipy==1.15.2
+pytest==8.4.1
