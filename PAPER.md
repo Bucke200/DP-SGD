@@ -1,6 +1,6 @@
 # Disentangling Gradient Clipping and Gaussian Noise in DP-SGD: An Empirical Study of Membership Inference Risk
 
-> **Historical manuscript (superseded December 29, 2026).** The authoritative current research draft is the [13-page IEEE conference-format PDF](ieee/main.pdf), with [LaTeX source](ieee/main.tex) and [bibliography](ieee/references.bib). The current PDF includes corrected technical details, expanded statistical sensitivity analysis, and the full author contribution statement. The text below is retained as an earlier version, not a synchronized copy.
+> **Historical manuscript (superseded December 29, 2026).** The authoritative current research draft is the [six-page IEEE conference-format PDF](ieee/main.pdf), with [LaTeX source](ieee/main.tex) and [bibliography](ieee/references.bib). The current PDF includes corrected technical details, expanded statistical sensitivity analysis, and the full author contribution statement. The text below is retained as an earlier version, not a synchronized copy.
 
 **Earlier manuscript author credit:** Srinjay Panja (see the current PDF for all five authors and their contributions).
 **Code & Data Repository:** `https://github.com/Bucke200/DP-SGD` (PyTorch + Opacus)

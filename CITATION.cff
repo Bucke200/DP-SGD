@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software or findings in your research, please cite it as below."
+message: "Please cite the software for the implementation and the manuscript for the findings."
 title: "Disentangling Gradient Clipping and Gaussian Noise in DP-SGD: An Empirical Study of Membership Inference Risk"
 authors:
   - family-names: "Panja"
@@ -10,10 +10,14 @@ repository-code: "https://github.com/Bucke200/DP-SGD"
 license: "MIT"
 type: software
 preferred-citation:
-  type: article
+  type: unpublished
   authors:
+    - name: "Karthi B S"
     - family-names: "Panja"
       given-names: "Srinjay"
+    - name: "Sujan V M"
+    - name: "Tejash K"
+    - name: "Vinay Kumar T"
   title: "Disentangling Gradient Clipping and Gaussian Noise in DP-SGD: An Empirical Study of Membership Inference Risk"
   year: 2026
   url: "https://github.com/Bucke200/DP-SGD"

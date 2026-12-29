@@ -53,8 +53,14 @@ jobs:
           pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements.txt
 
+      - name: Verify archived scores, paired intervals, and generated tables
+        run: python ieee/conference_results.py --check
+
       - name: Verify tie-corrected BH-FDR and BY sensitivity over the 132-test family
         run: python ieee/verify_statistical_sensitivity.py
+
+      - name: Replay PRV accountant and verify control histories
+        run: python ieee/verify_accounting.py
 
   latex-build:
     name: IEEE preprint LaTeX build
@@ -73,35 +79,49 @@ jobs:
       - name: Compile the manuscript (pdflatex + bibtex)
         working-directory: ieee
         run: |
-          pdflatex -interaction=nonstopmode -halt-on-error main.tex
-          bibtex main
-          pdflatex -interaction=nonstopmode -halt-on-error main.tex
-          pdflatex -interaction=nonstopmode -halt-on-error main.tex
+          for manuscript in main anonymous; do
+            pdflatex -interaction=nonstopmode -halt-on-error "$manuscript.tex"
+            bibtex "$manuscript"
+            pdflatex -interaction=nonstopmode -halt-on-error "$manuscript.tex"
+            pdflatex -interaction=nonstopmode -halt-on-error "$manuscript.tex"
+          done
 
       - name: Check for errors and overfull boxes
         working-directory: ieee
         run: |
-          if grep -E "Overfull|^!|There were undefined references|Citation .* undefined|Reference .* undefined" main.log; then
-            echo "LaTeX QA failed: errors, overfull boxes, or unresolved references."
-            exit 1
-          fi
-          grep -q "Output written on main.pdf" main.log
-          test -s main.pdf
+          for manuscript in main anonymous; do
+            if grep -E "Overfull|^!|There were undefined references|Citation .* undefined|Reference .* undefined" "$manuscript.log"; then
+              echo "LaTeX QA failed: errors, overfull boxes, or unresolved references."
+              exit 1
+            fi
+            grep -q "Output written on $manuscript.pdf" "$manuscript.log"
+            test -s "$manuscript.pdf"
+          done
 
       - name: Verify fonts (no Type 3)
         working-directory: ieee
         run: |
           sudo apt-get install -y --no-install-recommends poppler-utils
-          pdffonts main.pdf > fonts.txt
-          cat fonts.txt
-          if grep -F "Type 3" fonts.txt; then
-            echo "LaTeX QA failed: Type 3 font detected."
+          for manuscript in main anonymous; do
+            pdfinfo "$manuscript.pdf"
+            test "$(pdfinfo "$manuscript.pdf" | awk '/^Pages:/ {print $2}')" -eq 6
+            pdffonts "$manuscript.pdf" > fonts.txt
+            cat fonts.txt
+            if grep -F "Type 3" fonts.txt; then
+              echo "LaTeX QA failed: Type 3 font detected."
+              exit 1
+            fi
+            if ! awk 'NR > 2 && $(NF-4) != "yes" { print "Unembedded font:", $0; bad=1 } END { exit (NR <= 2 || bad) }' fonts.txt; then
+              echo "LaTeX QA failed: missing or unembedded fonts."
+              exit 1
+            fi
+          done
+          pdftotext anonymous.pdf anonymous.txt
+          if grep -iE 'Srinjay Panja|Karthi B S|Sujan V M|Tejash K|Vinay Kumar T|Dayananda Sagar|github.com/Bucke200' anonymous.txt; then
+            echo "Anonymous manuscript includes author identifiers."
             exit 1
           fi
-          if ! awk 'NR > 2 && $(NF-4) != "yes" { print "Unembedded font:", $0; bad=1 } END { exit (NR <= 2 || bad) }' fonts.txt; then
-            echo "LaTeX QA failed: missing or unembedded fonts."
-            exit 1
-          fi
+          pdfinfo anonymous.pdf | grep -Eq '^Author:[[:space:]]+Anonymous$'
 
       - uses: actions/upload-artifact@v4
         with:
