@@ -3,8 +3,8 @@
 Undergraduate research project evaluating the empirical relationship between **Differential Privacy (DP-SGD)**, **model utility**, and **vulnerability to Membership Inference Attacks (MIA)** across MNIST and CIFAR-10 using PyTorch and Opacus.
 
 > [!NOTE]
-> **Research Manuscript**: The complete paper is available in [`PAPER.md`](PAPER.md): *Disentangling Gradient Clipping and Gaussian Noise in DP-SGD: An Empirical Study of Membership Inference Risk* (synchronized with the IEEE preprint).
-> **IEEE Preprint Package**: [`ieee/`](ieee/) contains the revised, submission-formatted IEEE journal manuscript ([`ieee/main.pdf`](ieee/main.pdf)) with verified references, control-experiment results, and figures regenerated from the archived results. It is a **preprint — not peer reviewed and not published by IEEE**.
+> **Research manuscript (December 29, 2026):** [Read the current IEEE conference-format draft](ieee/main.pdf) (13 pages), with [LaTeX source](ieee/main.tex), [bibliography](ieee/references.bib), and [figures](ieee/figures/). This is a research manuscript, not peer reviewed or published by IEEE.
+> The earlier expanded Markdown manuscript is preserved in [PAPER.md](PAPER.md) for historical reference. The PDF is authoritative for scientific interpretations and author credits.
 
 MNIST serves as a control case (the model generalizes too well for MIA to find signal). CIFAR-10 is the primary evaluation dataset, where a subsampled training set and extended training produce a natural memorization gap that enables meaningful MIA results.
 
@@ -34,13 +34,18 @@ MNIST serves as a control case (the model generalizes too well for MIA to find s
 
 ## Research Paper
 
-The full research paper is compiled at [`PAPER.md`](PAPER.md). It details:
-- The theoretical motivation and background on DP-SGD and Membership Inference Attacks.
-- Multi-seed CIFAR-10 $\epsilon$-sweep across 9 noise multipliers ($N=30$ runs, seeds $42, 43, 44$) with $1{,}000$-resample bootstrap confidence intervals and Benjamini-Hochberg FDR correction across 90 non-duplicate tests.
-- The 15-run gradient clipping dose-response sweep ($C \in \{0.5, 1.0, 5.0, 10.0, 50.0\}$ at $\sigma=0.0$) isolating clipping dynamics from Gaussian noise, with per-sample gradient norm and binding diagnostics at epoch 1 and 50.
-- Unifying analysis demonstrating that all 15 configurations co-locate in the narrow low-gap overlap regime ($\Delta_{\text{gen}} \in [1.91\%, 3.43\%]$) within overlapping bootstrap confidence intervals, and separate at high gap where residual clipping costs the attacker ~0.016 AUC relative to the unclipped baseline.
-- The regime-dependent decomposition: at the tight bound $C=1.0$ (where noise was evaluated), empirical defense accompanies clipping-induced underfitting and the mean paired contribution of noise is $-0.0042$ AUC; at relaxed bounds ($C \ge 5$) noise has first-order effects through regularization or training collapse (see the Control Experiments section).
-- Formal discussion of limitations (threshold attack as a lower-bound baseline, weak low-FPR sensitivity, contingency on tight-clipping regime $C \le 1.0$) and roadmap for state-dependent shadow/LiRA attacks.
+The current [manuscript](ieee/main.pdf) evaluates **22 CIFAR-10 experimental configurations (66 trained models)**, with MNIST as a negative control. Authors, in the manuscript's order: Karthi B S, Srinjay Panja (Research Lead), Sujan V M, Tejash K, and Vinay Kumar T.
+
+- Matched Poisson-sampling baseline, clipping-only sweep, noise sweep at C = 1, and noise at relaxed clipping bounds.
+- At C = 1, clipping alone reduces mean loss attack AUC from 0.8578 to 0.5230; adding noise at sigma = 1.1 changes paired mean AUC by -0.0042.
+- At C = 5, sigma = 0.3 improves test accuracy from 45.34% to 46.67% while reducing AUC from 0.6198 to 0.5835.
+- All 198 archived CIFAR-10 attack AUCs were independently recomputed; tie-corrected BH-FDR yields 96/132 two-sided and 101/132 one-sided significant tests, with no verdict changes. Dependence-robust BY sensitivity yields 82/132 and 91/132.
+- Privacy accounting uses Opacus PRV. Clipping alone does not provide formal DP; results concern global-threshold attacks under the evaluated configurations, not a universal causal mechanism or proof of immunity.
+- The current manuscript explains conditional bootstrap intervals, formal privacy scope, finite-precision ties, and priorities for stronger attacks and more diverse architectures.
+
+Build from `ieee/` with `pdflatex main.tex`, `bibtex main`, and two further `pdflatex main.tex` runs. Run `python ieee/verify_statistical_sensitivity.py` from the repository root to reproduce the BH and BY sensitivity checks. See the [revision notes](ieee/FINAL_CHECKLIST.md).
+
+The detailed experimental walkthrough below is retained from the earlier documentation; consult the current manuscript for updated qualifications and corrected values.
 
 ---
 
@@ -49,7 +54,7 @@ The full research paper is compiled at [`PAPER.md`](PAPER.md). It details:
 ```text
 dp-sgd/
 ├── README.md
-├── PAPER.md                            # Full research paper manuscript
+├── PAPER.md                            # Earlier Markdown manuscript (historical reference)
 ├── config.py                           # Central configuration (hyperparameters, DP settings, paths)
 ├── requirements.txt
 ├── src/
@@ -237,8 +242,8 @@ All results below report multi-seed aggregations across 3 random seeds ($42, 43,
 > - **Confidence Rank-Equivalence**: Because confidence $p_\theta(y \mid x) = \exp(-\ell(\theta; x, y))$ is a strictly monotonic transformation of cross-entropy loss, confidence produces mathematically identical pairwise rankings and ROC curves to loss under any global threshold. We report confidence explicitly across all tables as an empirical consistency check.
 > - **Benjamini-Hochberg Family ($M=90$)**: Eliminating the 45 mathematically duplicate confidence tests yields a family of 90 non-duplicate tests (loss and mentr). At $q=0.05$, 75/90 tests are significant two-sided ($77/90$ uncorrected $p<0.05$) and 79/90 are significant one-sided ($81/90$ uncorrected $p<0.05$), yielding **0 verdict changes** compared to the 135-test evaluation. The evaluator (`src/evaluate_multisignal.py`) applies BH over this 90-test family natively (confidence tests inherit the loss verdict), and `src/recompute_fdr_family.py` re-derives the correction on the archived `multisignal_attack.json` without re-scoring any model.
 > - **Collinearity**: Computing the Spearman rank correlation between loss and mentr score vectors yields a mean $\bar{\rho} = 0.9787$ ($>0.993$ for all trained models), demonstrating that even 90 overstates independent tests (expected false discoveries $= 4.5$).
-> - **Statistical vs. Practical Significance**: While AUC values of ~0.52 clear the bootstrap CI test due to statistical power from 10,000 evaluation pairs, they give an attacker almost nothing in practice—roughly 52% correct pairwise ranking versus 50% for a random coin flip. For assessing operational privacy leakage, TPR @ 1% FPR (~1%, equal to random guessing) is the decision-relevant indicator. See [`PAPER.md`](PAPER.md) for full discussion.
-> - **Hardware Non-Determinism & Error Bar Scoping**: Per-sample gradient computation under Opacus is not bit-deterministic on GPU due to non-deterministic atomic operations, CUDA memory allocator state, and cuDNN heuristic kernel selection across 50 epochs. An empirical re-run of the identical nominal configuration and seed ($C=1.0, \sigma=0.0$, Seed 42) yielded a test accuracy variation of up to ~1.5 percentage points ($36.10\%$ vs. $37.66\%$, with maximum weight divergence of $0.0222$). Because run-to-run irreproducibility at fixed seed (~1.5 pp) exceeds the reported seed standard deviation ($\pm 0.85\%$), every $\pm$ in both tables reflects **seed variance only** across a single execution pass. A replicator executing without strict deterministic flags (`torch.use_deterministic_algorithms(True)` and `CUBLAS_WORKSPACE_CONFIG=:4096:8`) will observe variation wider than the reported standard deviations. Importantly, this affects only absolute accuracy levels; the core empirical findings—complete collapse of the generalization gap ($\le +3.43\%$) and near-random threshold Attack AUC ($0.5186 - 0.5239$)—are invariant across runs.
+> - **Statistical vs. Practical Significance**: While AUC values of ~0.52 clear the bootstrap CI test due to statistical power from 10,000 evaluation pairs, they indicate small discrimination against the evaluated threshold attacks—roughly 52% correct pairwise ranking versus 50% for a random coin flip. For assessing operational privacy leakage, TPR @ 1% FPR (~1%, equal to random guessing) is the decision-relevant indicator. See the [current manuscript](ieee/main.pdf) for the full discussion.
+> - **Hardware Non-Determinism & Error Bar Scoping**: Per-sample gradient computation under Opacus is not bit-deterministic on GPU due to non-deterministic atomic operations, CUDA memory allocator state, and cuDNN heuristic kernel selection across 50 epochs. An empirical re-run of the identical nominal configuration and seed ($C=1.0, \sigma=0.0$, Seed 42) yielded a test accuracy variation of up to ~1.5 percentage points ($36.10\%$ vs. $37.66\%$, with maximum weight divergence of $0.0222$). Because run-to-run irreproducibility at fixed seed (~1.5 pp) exceeds the reported seed standard deviation ($\pm 0.85\%$), every $\pm$ in both tables reflects **seed variance only** across a single execution pass. A replicator executing without strict deterministic flags (`torch.use_deterministic_algorithms(True)` and `CUBLAS_WORKSPACE_CONFIG=:4096:8`) will observe variation wider than the reported standard deviations. The core empirical findings—complete collapse of the generalization gap ($\le +3.43\%$) and near-random threshold Attack AUC ($0.5186 - 0.5239$)—were observed in the archived runs; generalization beyond those runs is not established.
 
 #### Visualizations (CIFAR-10)
 
@@ -293,7 +298,7 @@ To determine whether the $0.34$-point drop in Attack AUC is caused by Gaussian n
 | **50.0** | $2.17 \pm 0.33$ | $1.85 \pm 0.12$ | $4.10 \pm 1.60$ | $0.0\% \pm 0.0\%$ | $0.07 \pm 0.04$ | $0.005 \pm 0.0005$ | $0.23 \pm 0.02$ | **$0.0\% \pm 0.0\%$** |
 
 > [!NOTE]
-> **Statistical vs. Practical Significance**: While pure clipping with $C \le 1.0$ yields AUC values (~0.51–0.52) that are statistically distinguishable from 0.50 under the bootstrap CI test, this confers virtually no practical advantage to an adversary (~52% pairwise ranking vs. 50% for a coin flip). Readers should look to TPR @ 1% FPR (~1%) as the decision-relevant indicator of meaningful operational attack success. See [`PAPER.md`](PAPER.md) for full discussion.
+> **Statistical vs. Practical Significance**: While pure clipping with $C \le 1.0$ yields AUC values (~0.51–0.52) that are statistically distinguishable from 0.50 under the bootstrap CI test, this indicates small discrimination against the evaluated threshold attacks (~52% pairwise ranking vs. 50% for a coin flip). Readers should look to TPR @ 1% FPR (~1%) as the decision-relevant indicator of meaningful operational attack success. See the [current manuscript](ieee/main.pdf) for the full discussion.
 
 #### Visualizations (Clipping Sweep)
 
@@ -417,7 +422,7 @@ Two controls close the gaps identified in external review (21 runs, seeds 42--44
 
 ## Limitations & Future Work
 
-While our empirical findings across 45 verified checkpoints are conclusive for the standard threshold attack paradigm, we explicitly identify the boundary conditions of this study and frame the path forward:
+While our original empirical findings across 45 verified checkpoints provide evidence for the standard threshold attack paradigm, we explicitly identify the boundary conditions of this study and frame the path forward:
 
 ### 1. Global-Threshold MIA as a Conservative Baseline
 - **Nature of the Attack**: The global-threshold membership inference attack across loss, confidence, and modified prediction entropy evaluates whether an adversary can separate members from non-members based on aggregate prediction distributions using a single decision threshold.
@@ -426,8 +431,8 @@ While our empirical findings across 45 verified checkpoints are conclusive for t
 
 ### 2. Stronger State-Dependent Attacks (LiRA & Shadow Models)
 - **The Core Scientific Hypothesis**: Advanced membership inference attacks—most notably the **Likelihood Ratio Attack (LiRA; Carlini et al., 2022)** and **shadow model ensembles (Shokri et al., 2017)**—train parametric Gaussian models on query outputs across multiple out-of-bag shadow networks. These attacks probe higher-order, per-sample statistical representations rather than aggregate loss margins.
-- **The Open Question**: Does pure gradient clipping ($\sigma=0.0$) leave subtle, sample-specific parameter representations that a parametric attack like LiRA could extract, which calibrated Gaussian noise ($\sigma > 0$) successfully destroys?
-- **Future Direction**: We frame this not as a caveat that weakens our findings, but as an exciting open frontier. Our clean baseline shows that, at the evaluated bound $C=1.0$, threshold attacks across the signal family detect no systematic benefit from Gaussian noise once clipping is enforced. Benchmarking LiRA across our multi-seed clipping vs. noise matrix will show whether additive noise contributes protection that threshold attacks cannot measure.
+- **The Open Question**: Does pure gradient clipping ($\sigma=0.0$) leave subtle, sample-specific parameter representations that a parametric attack like LiRA could extract, and what role, if any, does calibrated Gaussian noise ($\sigma > 0$) play in disrupting them?
+- **Future Direction**: We frame this not as a caveat that weakens our findings, but as an exciting open frontier. The evaluated configurations suggest that, at the tested bound $C=1.0$, threshold attacks across the signal family detect no systematic benefit from Gaussian noise once clipping is enforced. Benchmarking LiRA or RMIA across the multi-seed clipping vs. noise matrix could test whether additive noise contributes protection that threshold attacks cannot measure.
 
 ### 3. Contingency on Tight-Clipping Underfitting Regime
 - **Underfitting Prerequisite**: Our defense finding is strictly contingent on operating in the tight-clipping regime ($C \le 1.0$) where clipping prevents fitting and collapses the generalization gap.
@@ -440,7 +445,7 @@ While our empirical findings across 45 verified checkpoints are conclusive for t
 ### 5. Hardware Non-Determinism and Replicability at Fixed Seed
 - **Per-Sample Gradient Non-Determinism**: Per-sample gradient computation under Opacus is not bit-deterministic on GPU due to non-deterministic atomic operations, CUDA memory allocator state, and cuDNN heuristic kernel selection across 50 epochs.
 - **Fixed-Seed Variation**: An empirical re-run of the identical nominal configuration and seed ($C=1.0, \sigma=0.0$, Seed 42) yielded a test accuracy variation of up to ~1.5 percentage points ($36.10\%$ vs. $37.66\%$, with maximum weight divergence of $0.0222$).
-- **Interpretation of Error Bars**: Because run-to-run irreproducibility at fixed seed (~1.5 pp) exceeds the reported seed standard deviation ($\pm 0.85\%$), every $\pm$ in both documents reflects **seed variance only** across a single execution pass. A replicator executing without strict deterministic flags (`torch.use_deterministic_algorithms(True)` and `CUBLAS_WORKSPACE_CONFIG=:4096:8`) will observe variation wider than the reported standard deviations. Importantly, this affects only absolute accuracy levels; the core empirical findings—complete collapse of the generalization gap ($\le +3.43\%$) and near-random threshold Attack AUC ($0.5186 - 0.5239$)—are invariant across runs.
+- **Interpretation of Error Bars**: Because run-to-run irreproducibility at fixed seed (~1.5 pp) exceeds the reported seed standard deviation ($\pm 0.85\%$), every $\pm$ in both documents reflects **seed variance only** across a single execution pass. A replicator executing without strict deterministic flags (`torch.use_deterministic_algorithms(True)` and `CUBLAS_WORKSPACE_CONFIG=:4096:8`) will observe variation wider than the reported standard deviations. The core empirical findings—complete collapse of the generalization gap ($\le +3.43\%$) and near-random threshold Attack AUC ($0.5186 - 0.5239$)—were observed in the archived runs; generalization beyond those runs is not established.
 
 ---
 
@@ -522,14 +527,14 @@ This repository is research software with an archived, reproducible experimental
 
 @misc{panja2026dpsgdpreprint,
   title        = {Disentangling Gradient Clipping and Gaussian Noise in DP-SGD: An Empirical Study of Membership Inference Risk},
-  author       = {Panja, Srinjay},
+  author       = {Karthi B S and Panja, Srinjay and Sujan V M and Tejash K and Vinay Kumar T},
   year         = {2026},
-  howpublished = {Preprint, not peer reviewed. Compiled IEEE-formatted PDF available in this repository at \texttt{ieee/main.pdf}},
+  howpublished = {Research manuscript, not peer reviewed. Compiled IEEE conference-format PDF available in this repository at \texttt{ieee/main.pdf}},
   url          = {https://github.com/Bucke200/DP-SGD}
 }
 ```
 
-> The manuscript is a **preprint**. It has not been submitted for peer review and is not published by IEEE. No arXiv posting exists at present; this entry will be updated with the preprint server URL once one is created.
+> The manuscript is a research draft, not peer reviewed or published by IEEE. The PDF is not a venue-specific camera-ready submission.
 
 ---
 

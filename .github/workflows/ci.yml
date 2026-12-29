@@ -53,8 +53,8 @@ jobs:
           pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements.txt
 
-      - name: Verify tie-corrected BH-FDR verdicts over the 132-test family
-        run: python ieee/verify_tie_correction.py
+      - name: Verify tie-corrected BH-FDR and BY sensitivity over the 132-test family
+        run: python ieee/verify_statistical_sensitivity.py
 
   latex-build:
     name: IEEE preprint LaTeX build
