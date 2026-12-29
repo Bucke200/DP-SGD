@@ -1,3 +1,5 @@
+> Historical record: earlier journal-format revisions. See [FINAL_CHECKLIST.md](FINAL_CHECKLIST.md) for the December 29 conference-format revision.
+
 # IEEE Preprint Package — Change Report (Revision 2)
 
 **Source manuscript:** `PAPER.md` (8,006 words; 662-word abstract; 9 references)
